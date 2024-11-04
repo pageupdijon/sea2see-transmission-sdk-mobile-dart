@@ -1,0 +1,102 @@
+import 'package:sea2see_transmission/sea2see_transmission.dart';
+import 'package:sea2see_transmission/src/models/up/distribution/distribution.dart';
+import 'package:sea2see_transmission/src/services/publish_service.dart';
+import 'package:sea2see_transmission/src/services/retrieve_service.dart';
+import 'package:sea2see_transmission/src/services/authentication_service.dart';
+
+base class Sea2seeTransmissionClient {
+  static final Sea2seeTransmissionClient _instance =
+      Sea2seeTransmissionClient._internal();
+
+  final AuthenticationService _auth;
+  final RetrieveService _retrieveService;
+  final PublishService _publishService;
+
+  // Singleton constructor
+  factory Sea2seeTransmissionClient() {
+    return _instance;
+  }
+
+  Sea2seeTransmissionClient._internal()
+      : _auth = AuthenticationService(),
+        _retrieveService = RetrieveService(),
+        _publishService = PublishService();
+
+  // Initialize the client with Cognito credentials
+  Future<void> initialize({
+    required String poolId,
+    required String clientId,
+    required String retrieveServerAddress,
+    required String publishServerAddress,
+    required String channel,
+    required String stakeHolderId,
+    required String stakeHolderUnit,
+  }) async {
+    _auth.initialize(poolId, clientId);
+    _retrieveService.initialize(retrieveServerAddress);
+    _publishService.initialize(
+      publishServerAddress,
+      channel,
+      stakeHolderId,
+      stakeHolderUnit,
+    );
+  }
+
+  // Authentication methods
+  Future<bool> signIn(String username, String password) async {
+    return _auth.signInUser(username, password);
+  }
+
+  Future<bool> signOut() async {
+    return _auth.signOutUser();
+  }
+
+  // API methods
+  Future<List<Boat>> getBoats() async {
+    return await _retrieveService.getBoats();
+  }
+
+  Future<List<FishingZone>> getFishingZones() async {
+    return await _retrieveService.getFishingZones();
+  }
+
+  Future<List<Specie>> getSpecies() async {
+    return await _retrieveService.getSpecies();
+  }
+
+  Future<List<Buyer>> getBuyers() async {
+    return await _retrieveService.getBuyers();
+  }
+
+  Future<String> postReceiving(Receiving receiving) async {
+    return await _publishService.postReceiving(receiving);
+  }
+
+  Future<String> postShipping(Shipping shipping) async {
+    return await _publishService.postShipping(shipping);
+  }
+
+  Future<String> postLanding(Landing landing) async {
+    return await _publishService.postLanding(landing);
+  }
+
+  Future<String> postFishing(List<Fishing> fishing) async {
+    return await _publishService.postFishing(fishing);
+  }
+
+  Future<String> postAuction(Auction auction) async {
+    return await _publishService.postAuction(auction);
+  }
+
+  Future<String> postDistribution(Distribution distribution) async {
+    return await _publishService.postDistribution(distribution);
+  }
+
+  Future<String> postPackaging(Packaging packaging) async {
+    return await _publishService.postPackaging(packaging);
+  }
+
+  Future<String> postRetail(Retail retail) async {
+    return await _publishService.postRetail(retail);
+  }
+}
