@@ -1,13 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:sea2see_transmission/src/models/down/buyer.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
 import 'package:sea2see_transmission/src/shared.dart';
 
 class RetrieveService {
-  static const endpoint = "/v2/graphql";
+  static const _endpoint = "/v2/graphql";
   static final RetrieveService _instance = RetrieveService._internal();
   late final Dio _dio;
-  late final String channel;
 
   // Singleton constructor
   factory RetrieveService() {
@@ -35,7 +33,7 @@ class RetrieveService {
   Future<List<Boat>> getBoats() async {
     final response = await authenticatedRequest<List<Boat>>(
       _dio,
-      endpoint,
+      _endpoint,
       method: "POST",
       parser: (result) => result['data']['locations']['nodes']
           .map<Boat>((x) => Boat.fromJson(x))
@@ -49,7 +47,7 @@ class RetrieveService {
   Future<List<FishingZone>> getFishingZones() async {
     final response = await authenticatedRequest(
       _dio,
-      endpoint,
+      _endpoint,
       method: 'POST',
       parser: (result) => result['data']['locations']['nodes']
           .map<FishingZone>((x) => FishingZone.fromJson(x))
@@ -63,7 +61,7 @@ class RetrieveService {
   Future<List<Specie>> getSpecies() async {
     final response = await authenticatedRequest(
       _dio,
-      endpoint,
+      _endpoint,
       method: 'POST',
       parser: (result) => result['data']['assets']['nodes']
           .map<Specie>((x) => Specie.fromJson(x))
@@ -77,7 +75,7 @@ class RetrieveService {
   Future<List<Buyer>> getBuyers() async {
     final response = await authenticatedRequest(
       _dio,
-      endpoint,
+      _endpoint,
       method: 'POST',
       parser: (result) => result['data']['locations']['nodes']
           .map<Buyer>((x) => Buyer.fromJson(x))

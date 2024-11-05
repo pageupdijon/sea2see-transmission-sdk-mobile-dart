@@ -2,22 +2,21 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:sea2see_transmission/src/enums/enums.dart';
-import 'package:sea2see_transmission/src/enums/vocabulary.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 import 'package:sea2see_transmission/src/models/base/biz_transactions/biz_transaction.dart';
 import 'package:sea2see_transmission/src/models/base/master_data.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
 import 'package:sea2see_transmission/src/models/up/distribution/distribution.dart';
 import 'package:sea2see_transmission/src/shared.dart';
+import 'package:sea2see_transmission/src/extensions.dart';
 
 class PublishService {
-  static const endpoint = "/v2/graphql";
-  static const publishEndpoint = "/api/publish";
+  static const _endpoint = "/api/publish";
   static final PublishService _instance = PublishService._internal();
   late final Dio _dio;
-  late final String channel;
-  late final String stakeHolderId;
-  late final String stakeHolderUnit;
+  late final String _channel;
+  late final String _stakeHolderId;
+  late final String _stakeHolderUnit;
   // Singleton constructor
   factory PublishService() {
     return _instance;
@@ -31,9 +30,9 @@ class PublishService {
     String stakeHolderId,
     String stakeHolderUnit,
   ) {
-    this.channel = channel;
-    this.stakeHolderId = stakeHolderId;
-    this.stakeHolderUnit = stakeHolderUnit;
+    _channel = channel;
+    _stakeHolderId = stakeHolderId;
+    _stakeHolderUnit = stakeHolderUnit;
     _dio = Dio(BaseOptions(
       baseUrl: baseServerAddress,
       connectTimeout: const Duration(seconds: 5),
@@ -52,17 +51,17 @@ class PublishService {
     final receivingEvent = ReceivingEvent.fromStakeholderId(
       eventTime: receiving.eventTime,
       quantityList: receiving.quantityList,
-      stakeHolderId: stakeHolderId,
+      stakeHolderId: _stakeHolderId,
     );
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode(
         receivingEvent,
       ),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -72,17 +71,17 @@ class PublishService {
     final shippingEvent = ShippingEvent.fromStakeholderId(
       eventTime: shipping.eventTime,
       quantityList: shipping.quantityList,
-      stakeHolderId: stakeHolderId,
+      stakeHolderId: _stakeHolderId,
     );
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode(
         shippingEvent,
       ),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -96,11 +95,11 @@ class PublishService {
     );
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode(landingEvent),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -128,11 +127,11 @@ class PublishService {
         .toList();
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode(fishingEvents),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -154,13 +153,13 @@ class PublishService {
     );
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode(
         auctionBizTransaction,
       ),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -174,7 +173,7 @@ class PublishService {
     final receiving = ReceivingEvent.fromStakeholderId(
       eventTime: distribution.receptionDate,
       quantityList: [quantityList],
-      stakeHolderId: stakeHolderId,
+      stakeHolderId: _stakeHolderId,
       extensions: Extensions(
         comments: const ["distribution"],
         properties: {
@@ -189,18 +188,18 @@ class PublishService {
     final shipping = ShippingEvent.fromStakeholderId(
       eventTime: distribution.transactionDate,
       quantityList: [quantityList],
-      stakeHolderId: stakeHolderId,
+      stakeHolderId: _stakeHolderId,
     );
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode([
         receiving,
         shipping,
       ]),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -253,13 +252,13 @@ class PublishService {
 
     final packagingBizTransaction = BizTransaction.fromBizType(
         bizType: BizTransactionType.sale,
-        stakeHolderId: stakeHolderId,
+        stakeHolderId: _stakeHolderId,
         eventTime: DateTime.now(),
         quantityList: [quantityListOutputDto],
-        id: "urn:tilkal:platform:sale:$stakeHolderUnit.000013000000222-$currentTimestamp");
+        id: "urn:tilkal:platform:sale:$_stakeHolderUnit.000013000000222-$currentTimestamp");
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode([
         packagingEvent,
@@ -267,7 +266,7 @@ class PublishService {
         packagingBizTransaction,
       ]),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );
@@ -281,21 +280,21 @@ class PublishService {
     );
     final bizTransaction = BizTransaction.fromBizType(
       bizType: BizTransactionType.trade,
-      stakeHolderId: stakeHolderId,
+      stakeHolderId: _stakeHolderId,
       eventTime: retail.receptionDate,
       quantityList: [quantityListDto],
-      id: 'urn:tilkal:platformTrade:$stakeHolderUnit.000003000000033-$currentTimestamp',
+      id: 'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
     );
 
     return await authenticatedRequest<String>(
       _dio,
-      publishEndpoint,
+      _endpoint,
       method: 'POST',
       data: jsonEncode([
         bizTransaction,
       ]),
       queryParameters: {
-        'channel': channel,
+        'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
       },
     );

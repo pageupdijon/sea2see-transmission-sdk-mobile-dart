@@ -2,8 +2,9 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:sea2see_transmission/src/services/authentication_service.dart';
+import 'extensions.dart';
 
-Future<String?> getToken() async {
+Future<String?> _getToken() async {
   final auth = AuthenticationService();
   final token = auth.currentToken;
 
@@ -20,7 +21,7 @@ Future<T> authenticatedRequest<T>(Dio dio, String path,
     required String method,
     T Function(Map<String, dynamic> result)? parser,
     Map<String, dynamic>? queryParameters}) async {
-  final token = await getToken();
+  final token = await _getToken();
   if (token == null) {
     throw Exception('Not authenticated');
   }
@@ -43,22 +44,5 @@ Future<T> authenticatedRequest<T>(Dio dio, String path,
     }
   } else {
     throw Exception('Failed to load data');
-  }
-}
-
-extension IntExtensions on int {
-  bool isInRange(int min, int max) => this >= min && this <= max;
-}
-
-extension NullableIntExtension on int? {
-  bool isInRange(int min, int max) => this != null && this!.isInRange(min, max);
-}
-
-extension StringExtensions on String? {
-  String removeStringIfContains(String character) {
-    if (this!.contains(character)) {
-      return this!.replaceAll(character, "");
-    }
-    return this!;
   }
 }
