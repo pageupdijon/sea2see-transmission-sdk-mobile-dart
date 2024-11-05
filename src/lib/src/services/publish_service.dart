@@ -7,8 +7,8 @@ import 'package:sea2see_transmission/src/models/base/biz_transactions/biz_transa
 import 'package:sea2see_transmission/src/models/base/master_data.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
 import 'package:sea2see_transmission/src/models/up/distribution/distribution.dart';
-import 'package:sea2see_transmission/src/shared.dart';
-import 'package:sea2see_transmission/src/extensions.dart';
+import 'package:sea2see_transmission/src/common/shared.dart';
+import 'package:sea2see_transmission/src/common/extensions.dart';
 
 class PublishService {
   static const _endpoint = "/api/publish";

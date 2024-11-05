@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
-import 'package:sea2see_transmission/src/shared.dart';
+import 'package:sea2see_transmission/src/common/shared.dart';
 
 class RetrieveService {
   static const _endpoint = "/v2/graphql";
