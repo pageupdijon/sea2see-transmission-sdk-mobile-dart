@@ -4,6 +4,9 @@ enum FreshnessGrade {
   b(label: "B"),
   unfit(label: "Unfit - C");
 
-  const FreshnessGrade({required this.label});
   final String label;
+  @override
+  String toString() => label;
+
+  const FreshnessGrade({required this.label});
 }

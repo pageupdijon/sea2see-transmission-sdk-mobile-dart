@@ -1,22 +1,19 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
-import 'package:sea2see_transmission/src/models/base/dto_base.dart';
 
-part 'source_list.g.dart';
-
-@JsonSerializable()
-class SourceList extends Equatable implements DtoBase<SourceList> {
+class SourceList extends Equatable {
   final String? type;
   final String? source;
 
   const SourceList({this.type, this.source});
 
-  factory SourceList.fromJson(Map<String, dynamic> json) {
-    return _$SourceListFromJson(json);
-  }
+  SourceList.fromJson(Map<String, dynamic> json)
+      : type = json['type'] as String?,
+        source = json['source'] as String?;
 
-  @override
-  Map<String, dynamic> toJson() => _$SourceListToJson(this);
+  Map<String, dynamic> toJson() => {
+        'type': type,
+        'source': source,
+      };
 
   SourceList copyWith({
     String? source,
@@ -33,7 +30,4 @@ class SourceList extends Equatable implements DtoBase<SourceList> {
 
   @override
   List<Object?> get props => [source];
-
-  @override
-  SourceList fromJson(Map<String, dynamic> json) => _$SourceListFromJson(json);
 }

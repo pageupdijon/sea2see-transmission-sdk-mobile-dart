@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-part 'landing_event.g.dart';
-
-@JsonSerializable()
-class LandingEvent extends Equatable implements DtoBase<LandingEvent> {
+class LandingEvent extends Equatable {
   final String kind;
   final String eventType;
   final DateTime? eventTime;
@@ -62,12 +58,54 @@ class LandingEvent extends Equatable implements DtoBase<LandingEvent> {
                 source: e.source, type: "urn:epcglobal:cbv:sdt:owning_party"))
             .toList();
 
-  factory LandingEvent.fromJson(Map<String, dynamic> json) {
-    return _$LandingEventFromJson(json);
-  }
+  LandingEvent.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        sourceList = (json['sourceList'] as List<dynamic>?)
+            ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        kind = json['kind'] as String? ?? 'Event',
+        eventTimeZoneOffset =
+            json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        eventType = json['eventType'] as String? ?? 'ObjectEvent',
+        action = json['action'] as String? ?? 'ADD',
+        bizStep =
+            json['bizStep'] as String? ?? 'urn:epcglobal:cbv:bizstep:receiving',
+        disposition =
+            json['disposition'] as String? ?? 'urn:epcglobal:cbv:disp:active',
+        bizLocation = json['bizLocation'] as String? ??
+            'urn:tilkal:platform:id:sgln:loc:port.01',
+        destinationList = (json['destinationList'] as List<dynamic>?)
+                ?.map(
+                    (e) => DestinationList.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const [
+              DestinationList(
+                  destination: 'urn:tilkal:platform:id:sgln:loc:port.01',
+                  type: 'urn:epcglobal:cbv:sdt:owning_party')
+            ],
+        extensions = json['extensions'] == null
+            ? const Extensions(comments: ["receiving_at_port"])
+            : Extensions.fromJson(json['extensions'] as Map<String, dynamic>);
 
-  @override
-  Map<String, dynamic> toJson() => _$LandingEventToJson(this);
+  Map<String, dynamic> toJson() => {
+        'kind': kind,
+        'eventType': eventType,
+        'eventTime': eventTime?.toIso8601String(),
+        'eventTimeZoneOffset': eventTimeZoneOffset,
+        'quantityList': quantityList,
+        'action': action,
+        'bizStep': bizStep,
+        'disposition': disposition,
+        'bizLocation': bizLocation,
+        'sourceList': sourceList,
+        'destinationList': destinationList,
+        'extensions': extensions,
+      };
 
   LandingEvent copyWith({
     DateTime? eventTime,
@@ -102,8 +140,4 @@ class LandingEvent extends Equatable implements DtoBase<LandingEvent> {
       destinationList,
     ];
   }
-
-  @override
-  LandingEvent fromJson(Map<String, dynamic> json) =>
-      _$LandingEventFromJson(json);
 }

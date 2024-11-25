@@ -1,5 +1,4 @@
 import 'package:sea2see_transmission/sea2see_transmission.dart';
-import 'package:sea2see_transmission/src/models/up/distribution/distribution.dart';
 import 'package:sea2see_transmission/src/services/publish_service.dart';
 import 'package:sea2see_transmission/src/services/retrieve_service.dart';
 import 'package:sea2see_transmission/src/services/authentication_service.dart';
@@ -66,6 +65,18 @@ base class Sea2seeTransmissionClient {
 
   Future<List<Buyer>> getBuyers() async {
     return await _retrieveService.getBuyers();
+  }
+
+  Future<DistributionDown> getDistributions(String batchNumber) async {
+    return await _retrieveService.getDistributions(batchNumber);
+  }
+
+  Future<PackagingDown> getPackaging(String batchNumber) async {
+    return await _retrieveService.getPackaging(batchNumber);
+  }
+
+  Future<RetailDown> getRetail(String batchNumber) async {
+    return await _retrieveService.getRetail(batchNumber);
   }
 
   Future<String> postReceiving(Receiving receiving) async {

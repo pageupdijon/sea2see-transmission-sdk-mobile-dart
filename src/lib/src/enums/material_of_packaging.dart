@@ -3,6 +3,9 @@ enum MaterialOfPackaging {
   pp(label: "PP"),
   ps(label: "PS");
 
-  const MaterialOfPackaging({required this.label});
   final String label;
+
+  @override
+  String toString() => label;
+  const MaterialOfPackaging({required this.label});
 }

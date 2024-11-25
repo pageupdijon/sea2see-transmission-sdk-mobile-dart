@@ -8,4 +8,15 @@ class Retail {
     required this.receptionDate,
     required this.boxNetWeight,
   });
+
+  Retail.fromJson(Map<String, dynamic> json)
+      : batchNumber = json['batchNumber'] as String,
+        receptionDate = DateTime.parse(json['receptionDate'] as String),
+        boxNetWeight = (json['boxNetWeight'] as num).toDouble();
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'batchNumber': batchNumber,
+        'receptionDate': receptionDate.toIso8601String(),
+        'boxNetWeight': boxNetWeight,
+      };
 }

@@ -5,11 +5,13 @@ enum MarketableSizeRange {
   eightHundredToTenHundred(label: "800 - 1000g", value: "800-1000"),
   tenHundredToFifteenHundred(label: "1000 - 1500g", value: "1000-1500");
 
+  final String label;
+  final String value;
+  @override
+  String toString() => label;
+
   const MarketableSizeRange({
     required this.label,
     required this.value,
   });
-
-  final String label;
-  final String value;
 }

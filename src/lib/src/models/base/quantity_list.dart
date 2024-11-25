@@ -1,11 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
-import 'package:sea2see_transmission/src/models/base/dto_base.dart';
 
-part 'quantity_list.g.dart';
-
-@JsonSerializable()
-class QuantityList extends Equatable implements DtoBase<QuantityList> {
+class QuantityList extends Equatable {
   final String? epcClass;
   final double? quantity;
   final String uom;
@@ -16,12 +11,22 @@ class QuantityList extends Equatable implements DtoBase<QuantityList> {
     this.uom = 'KGM',
   });
 
-  factory QuantityList.fromJson(Map<String, dynamic> json) {
-    return _$QuantityListFromJson(json);
-  }
+  @override
+  bool get stringify => true;
 
   @override
-  Map<String, dynamic> toJson() => _$QuantityListToJson(this);
+  List<Object?> get props => [epcClass, quantity, uom];
+
+  QuantityList.fromJson(Map<String, dynamic> json)
+      : epcClass = json['epcClass'] as String?,
+        quantity = (json['quantity'] as num?)?.toDouble(),
+        uom = json['uom'] as String? ?? 'KGM';
+
+  Map<String, dynamic> toJson() => {
+        'epcClass': epcClass,
+        'quantity': quantity,
+        'uom': uom,
+      };
 
   QuantityList copyWith({
     String? epcClass,
@@ -32,14 +37,4 @@ class QuantityList extends Equatable implements DtoBase<QuantityList> {
       quantity: quantity ?? this.quantity,
     );
   }
-
-  @override
-  bool get stringify => true;
-
-  @override
-  List<Object?> get props => [epcClass, quantity, uom];
-
-  @override
-  QuantityList fromJson(Map<String, dynamic> json) =>
-      _$QuantityListFromJson(json);
 }

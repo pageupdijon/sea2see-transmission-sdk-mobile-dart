@@ -1,12 +1,8 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:sea2see_transmission/src/enums/enums.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-part 'biz_transaction.g.dart';
-
-@JsonSerializable()
-class BizTransaction extends Equatable implements DtoBase<BizTransaction> {
+class BizTransaction extends Equatable {
   final String id;
   final String kind;
   final DateTime? eventTime;
@@ -60,13 +56,51 @@ class BizTransaction extends Equatable implements DtoBase<BizTransaction> {
               destination:
                   'urn:tilkal:platform:id:sgln:loc:smartwater-customer.$stakeHolderId')
         ];
+  BizTransaction.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        id = json['id'] as String,
+        type = json['type'] as String,
+        destinationList = (json['destinationList'] as List<dynamic>)
+            .map((e) => DestinationList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        activityList = (json['activityList'] as List<dynamic>?)
+            ?.map((e) => e as String)
+            .toList(),
+        eventTimeZoneOffset =
+            json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        bizLocation = json['bizLocation'] as String? ??
+            'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86',
+        kind = json['kind'] as String? ?? 'Biztransaction',
+        sourceList = (json['sourceList'] as List<dynamic>?)
+                ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const [
+              SourceList(
+                  source:
+                      'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86')
+            ],
+        attributes = (json['attributes'] as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(k, e as List<dynamic>),
+        );
 
-  factory BizTransaction.fromJson(Map<String, dynamic> json) {
-    return _$BizTransactionFromJson(json);
-  }
-
-  @override
-  Map<String, dynamic> toJson() => _$BizTransactionToJson(this);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'kind': kind,
+        'eventTime': eventTime?.toIso8601String(),
+        'eventTimeZoneOffset': eventTimeZoneOffset,
+        'type': type,
+        'bizLocation': bizLocation,
+        'quantityList': quantityList,
+        'sourceList': sourceList,
+        'destinationList': destinationList,
+        'activityList': activityList,
+        'attributes': attributes,
+      };
 
   BizTransaction copyWith({
     String? id,
@@ -109,8 +143,4 @@ class BizTransaction extends Equatable implements DtoBase<BizTransaction> {
       attributes,
     ];
   }
-
-  @override
-  BizTransaction fromJson(Map<String, dynamic> json) =>
-      _$BizTransactionFromJson(json);
 }

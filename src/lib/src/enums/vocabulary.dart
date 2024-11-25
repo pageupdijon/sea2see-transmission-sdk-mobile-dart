@@ -1,10 +1,7 @@
-import 'package:json_annotation/json_annotation.dart';
-
 enum Vocabulary {
-  @JsonValue("urn:tilkal:platform:vocabulary:packaging")
-  packaging,
-  @JsonValue("urn:epcglobal:epcis:vtype:EPCClass")
-  epcClass;
+  packaging(label: "urn:tilkal:platform:vocabulary:packaging"),
+  epcClass(label: "urn:epcglobal:epcis:vtype:EPCClass");
 
-  const Vocabulary();
+  final String label;
+  const Vocabulary({required this.label});
 }

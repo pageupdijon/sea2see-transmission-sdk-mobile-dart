@@ -47,4 +47,10 @@ void main() {
     log.info('Buyers result : $result');
     expect(result, isNotNull);
   });
+
+  test('get Packaging is not null', () async {
+    final result = await client.getPackaging("rghj");
+    log.info('Buyers result : $result');
+    expect(result, isNotNull);
+  });
 }

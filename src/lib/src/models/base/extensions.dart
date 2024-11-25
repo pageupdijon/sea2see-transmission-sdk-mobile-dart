@@ -1,22 +1,21 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
-import 'package:sea2see_transmission/src/models/base/dto_base.dart';
 
-part 'extensions.g.dart';
-
-@JsonSerializable()
-class Extensions extends Equatable implements DtoBase<Extensions> {
+class Extensions extends Equatable {
   final List<String> comments;
   final Map<String, dynamic>? properties;
 
   const Extensions({required this.comments, this.properties});
 
-  factory Extensions.fromJson(Map<String, dynamic> json) {
-    return _$ExtensionsFromJson(json);
-  }
+  Extensions.fromJson(Map<String, dynamic> json)
+      : comments = (json['comments'] as List<dynamic>)
+            .map((e) => e as String)
+            .toList(),
+        properties = json['properties'] as Map<String, dynamic>?;
 
-  @override
-  Map<String, dynamic> toJson() => _$ExtensionsToJson(this);
+  Map<String, dynamic> toJson() => {
+        'comments': comments,
+        'properties': properties,
+      };
 
   Extensions copyWith({
     required List<String> comments,
@@ -33,7 +32,4 @@ class Extensions extends Equatable implements DtoBase<Extensions> {
 
   @override
   List<Object?> get props => [comments, properties];
-
-  @override
-  Extensions fromJson(Map<String, dynamic> json) => _$ExtensionsFromJson(json);
 }

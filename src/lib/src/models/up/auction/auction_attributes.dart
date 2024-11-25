@@ -1,13 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 
-part 'auction_attributes.g.dart';
-
-@JsonSerializable()
 class AuctionAttributes extends Equatable {
-  @JsonKey(name: 'boxNumber')
   final String? boxNumber;
-  @JsonKey(name: 'estimatedPricePaidToBoat(€)')
   final int? estimatedPricePaidToBoat;
 
   const AuctionAttributes({
@@ -15,11 +9,15 @@ class AuctionAttributes extends Equatable {
     this.estimatedPricePaidToBoat,
   });
 
-  factory AuctionAttributes.fromJson(Map<String, dynamic> json) {
-    return _$AuctionAttributesFromJson(json);
-  }
+  AuctionAttributes.fromJson(Map<String, dynamic> json)
+      : boxNumber = json['boxNumber'] as String?,
+        estimatedPricePaidToBoat =
+            (json['estimatedPricePaidToBoat(€)'] as num?)?.toInt();
 
-  Map<String, dynamic> toJson() => _$AuctionAttributesToJson(this);
+  Map<String, dynamic> toJson() => {
+        'boxNumber': boxNumber,
+        'estimatedPricePaidToBoat(€)': estimatedPricePaidToBoat,
+      };
 
   AuctionAttributes copyWith({
     String? boxNumber,

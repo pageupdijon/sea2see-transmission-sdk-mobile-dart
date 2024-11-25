@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-part 'packaging_event.g.dart';
-
-@JsonSerializable()
-class PackagingEvent extends Equatable implements DtoBase<PackagingEvent> {
+class PackagingEvent extends Equatable {
   final String kind;
   final String eventType;
   final DateTime? eventTime;
@@ -30,11 +26,6 @@ class PackagingEvent extends Equatable implements DtoBase<PackagingEvent> {
   });
 
   @override
-  PackagingEvent fromJson(Map<String, dynamic> json) {
-    return _$PackagingEventFromJson(json);
-  }
-
-  @override
   List<Object?> get props => [
         kind,
         eventType,
@@ -47,6 +38,36 @@ class PackagingEvent extends Equatable implements DtoBase<PackagingEvent> {
         extensions,
       ];
 
-  @override
-  Map<String, dynamic> toJson() => _$PackagingEventToJson(this);
+  PackagingEvent.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        inputQuantityList = (json['inputQuantityList'] as List<dynamic>?)
+            ?.map((e) => Map<String, String>.from(e as Map))
+            .toList(),
+        outputQuantityList = (json['outputQuantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        extensions =
+            Extensions.fromJson(json['extensions'] as Map<String, dynamic>),
+        kind = json['kind'] as String? ?? 'Event',
+        eventType = json['eventType'] as String? ?? 'TransformationEvent',
+        eventTimeZoneOffset =
+            json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        bizStep = json['bizStep'] as String? ??
+            "urn:epcglobal:cbv:bizstep:commissioning",
+        bizLocation = json['bizLocation'] as String? ??
+            "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86";
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'kind': kind,
+        'eventType': eventType,
+        'eventTime': eventTime?.toIso8601String(),
+        'eventTimeZoneOffset': eventTimeZoneOffset,
+        'inputQuantityList': inputQuantityList,
+        'outputQuantityList': outputQuantityList,
+        'bizStep': bizStep,
+        'bizLocation': bizLocation,
+        'extensions': extensions,
+      };
 }

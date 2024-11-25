@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-part 'receiving_event.g.dart';
-
-@JsonSerializable()
-class ReceivingEvent extends Equatable implements DtoBase<ReceivingEvent> {
+class ReceivingEvent extends Equatable {
   final String kind;
   final String eventType;
   final DateTime? eventTime;
@@ -59,13 +55,6 @@ class ReceivingEvent extends Equatable implements DtoBase<ReceivingEvent> {
               destination: 'urn:tilkal:platform:id:sgln:loc:$stakeHolderId')
         ];
 
-  factory ReceivingEvent.fromJson(Map<String, dynamic> json) {
-    return _$ReceivingEventFromJson(json);
-  }
-
-  @override
-  Map<String, dynamic> toJson() => _$ReceivingEventToJson(this);
-
   ReceivingEvent copyWith({
     DateTime? eventTime,
     String? eventTimeZoneOffset,
@@ -105,7 +94,52 @@ class ReceivingEvent extends Equatable implements DtoBase<ReceivingEvent> {
     ];
   }
 
-  @override
-  ReceivingEvent fromJson(Map<String, dynamic> json) =>
-      _$ReceivingEventFromJson(json);
+  ReceivingEvent.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        destinationList = (json['destinationList'] as List<dynamic>?)
+            ?.map((e) => DestinationList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        bizLocation = json['bizLocation'] as String,
+        bizTransactionList = (json['bizTransactionList'] as List<dynamic>?)
+            ?.map((e) => BizTransactionList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        eventTimeZoneOffset =
+            json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        action = json['action'] as String? ?? 'OBSERVE',
+        bizStep =
+            json['bizStep'] as String? ?? 'urn:epcglobal:cbv:bizstep:receiving',
+        disposition =
+            json['disposition'] as String? ?? 'urn:epcglobal:cbv:disp:active',
+        kind = json['kind'] as String? ?? 'Event',
+        eventType = json['eventType'] as String? ?? 'ObjectEvent',
+        extensions = json['extensions'] == null
+            ? const Extensions(comments: ["receiving_by_buyer"])
+            : Extensions.fromJson(json['extensions'] as Map<String, dynamic>),
+        sourceList = (json['sourceList'] as List<dynamic>?)
+                ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const [
+              SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')
+            ];
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'kind': kind,
+        'eventType': eventType,
+        'eventTime': eventTime?.toIso8601String(),
+        'eventTimeZoneOffset': eventTimeZoneOffset,
+        'quantityList': quantityList,
+        'action': action,
+        'bizStep': bizStep,
+        'disposition': disposition,
+        'bizLocation': bizLocation,
+        'sourceList': sourceList,
+        'destinationList': destinationList,
+        'bizTransactionList': bizTransactionList,
+        'extensions': extensions,
+      };
 }

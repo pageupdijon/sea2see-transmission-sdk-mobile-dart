@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-part 'shipping_event.g.dart';
-
-@JsonSerializable()
-class ShippingEvent extends Equatable implements DtoBase<ShippingEvent> {
+class ShippingEvent extends Equatable {
   final String kind;
   final String eventType;
   final DateTime? eventTime;
@@ -19,7 +15,6 @@ class ShippingEvent extends Equatable implements DtoBase<ShippingEvent> {
   final List<DestinationList>? destinationList;
   final List<BizTransactionList>? bizTransactionList;
   final Extensions? extensions;
-// isTemperatureOfTransportBetween0and2
   const ShippingEvent({
     required this.eventTime,
     required this.quantityList,
@@ -59,12 +54,54 @@ class ShippingEvent extends Equatable implements DtoBase<ShippingEvent> {
               destination: 'urn:tilkal:platform:id:sgln:loc:$stakeHolderId')
         ];
 
-  factory ShippingEvent.fromJson(Map<String, dynamic> json) {
-    return _$ShippingEventFromJson(json);
-  }
+  ShippingEvent.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        destinationList = (json['destinationList'] as List<dynamic>?)
+            ?.map((e) => DestinationList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        bizLocation = json['bizLocation'] as String,
+        bizTransactionList = (json['bizTransactionList'] as List<dynamic>?)
+            ?.map((e) => BizTransactionList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        eventTimeZoneOffset =
+            json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        action = json['action'] as String? ?? 'OBSERVE',
+        bizStep =
+            json['bizStep'] as String? ?? 'urn:epcglobal:cbv:bizstep:shipping',
+        disposition =
+            json['disposition'] as String? ?? 'urn:epcglobal:cbv:disp:active',
+        kind = json['kind'] as String? ?? 'Event',
+        eventType = json['eventType'] as String? ?? 'ObjectEvent',
+        sourceList = (json['sourceList'] as List<dynamic>?)
+                ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const [
+              SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')
+            ],
+        extensions = json['extensions'] == null
+            ? null
+            : Extensions.fromJson(json['extensions'] as Map<String, dynamic>);
 
-  @override
-  Map<String, dynamic> toJson() => _$ShippingEventToJson(this);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'kind': kind,
+        'eventType': eventType,
+        'eventTime': eventTime?.toIso8601String(),
+        'eventTimeZoneOffset': eventTimeZoneOffset,
+        'quantityList': quantityList,
+        'action': action,
+        'bizStep': bizStep,
+        'disposition': disposition,
+        'bizLocation': bizLocation,
+        'sourceList': sourceList,
+        'destinationList': destinationList,
+        'bizTransactionList': bizTransactionList,
+        'extensions': extensions,
+      };
 
   ShippingEvent copyWith({
     DateTime? eventTime,
@@ -106,8 +143,4 @@ class ShippingEvent extends Equatable implements DtoBase<ShippingEvent> {
       bizTransactionList,
     ];
   }
-
-  @override
-  ShippingEvent fromJson(Map<String, dynamic> json) =>
-      _$ShippingEventFromJson(json);
 }

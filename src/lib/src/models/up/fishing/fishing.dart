@@ -20,4 +20,29 @@ class Fishing {
     required this.species,
     required this.speciesPart,
   });
+
+  Fishing.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        bizLocation = json['bizLocation'] as String?,
+        readPoint = json['readPoint'] as String?,
+        fishingMethod = json['fishingMethod'] as String,
+        typeOfBait = json['typeOfBait'] as String,
+        species = json['species'] as String,
+        speciesPart = json['speciesPart'] as String;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'eventTime': eventTime?.toIso8601String(),
+        'quantityList': quantityList,
+        'bizLocation': bizLocation,
+        'readPoint': readPoint,
+        'fishingMethod': fishingMethod,
+        'typeOfBait': typeOfBait,
+        'species': species,
+        'speciesPart': speciesPart,
+      };
 }

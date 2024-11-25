@@ -11,12 +11,12 @@ import 'package:sea2see_transmission/src/common/shared.dart';
 import 'package:sea2see_transmission/src/common/extensions.dart';
 
 class PublishService {
-  static const _endpoint = "/api/publish";
+  static const _endpoint = "/evt";
   static final PublishService _instance = PublishService._internal();
-  late final Dio _dio;
-  late final String _channel;
-  late final String _stakeHolderId;
-  late final String _stakeHolderUnit;
+  Dio? _dio;
+  String? _channel;
+  String? _stakeHolderId;
+  String? _stakeHolderUnit;
   // Singleton constructor
   factory PublishService() {
     return _instance;
@@ -36,76 +36,71 @@ class PublishService {
     _dio = Dio(BaseOptions(
       baseUrl: baseServerAddress,
       connectTimeout: const Duration(seconds: 5),
-      receiveTimeout: const Duration(seconds: 3),
+      receiveTimeout: const Duration(seconds: 5),
       contentType: 'application/json',
     ));
 
     // Add interceptors if needed
-    _dio.interceptors.add(LogInterceptor(
+    _dio!.interceptors.add(LogInterceptor(
       requestBody: true,
       responseBody: true,
     ));
   }
 
   Future<String> postReceiving(Receiving receiving) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final receivingEvent = ReceivingEvent.fromStakeholderId(
       eventTime: receiving.eventTime,
       quantityList: receiving.quantityList,
-      stakeHolderId: _stakeHolderId,
+      stakeHolderId: _stakeHolderId!,
     );
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode(
         receivingEvent,
       ),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postShipping(Shipping shipping) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final shippingEvent = ShippingEvent.fromStakeholderId(
       eventTime: shipping.eventTime,
       quantityList: shipping.quantityList,
-      stakeHolderId: _stakeHolderId,
+      stakeHolderId: _stakeHolderId!,
     );
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode(
         shippingEvent,
       ),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postLanding(Landing landing) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final landingEvent = LandingEvent.fromSourceList(
       eventTime: landing.eventTime,
       quantityList: landing.quantityList,
       source: landing.sourceList,
     );
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode(landingEvent),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postFishing(List<Fishing> fishing) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final fishingEvents = fishing
         .map(
           (e) => FishingEvent(
@@ -126,46 +121,40 @@ class PublishService {
         )
         .toList();
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode(fishingEvents),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postAuction(
     Auction auction,
   ) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final auctionBizTransaction = BizTransaction(
       id: auction.id,
       type: "Auction",
       eventTime: auction.eventTime,
       quantityList: auction.quantityList,
-      sourceList: const [
-        SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')
-      ],
+      sourceList: const [SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')],
       destinationList: auction.destinationList,
       attributes: auction.attributes,
     );
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode(
         auctionBizTransaction,
       ),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postDistribution(Distribution distribution) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final QuantityList quantityList = QuantityList(
       quantity: distribution.weightPackage,
       epcClass: distribution.batchNumber,
@@ -173,7 +162,7 @@ class PublishService {
     final receiving = ReceivingEvent.fromStakeholderId(
       eventTime: distribution.receptionDate,
       quantityList: [quantityList],
-      stakeHolderId: _stakeHolderId,
+      stakeHolderId: _stakeHolderId!,
       extensions: Extensions(
         comments: const ["distribution"],
         properties: {
@@ -188,24 +177,22 @@ class PublishService {
     final shipping = ShippingEvent.fromStakeholderId(
       eventTime: distribution.transactionDate,
       quantityList: [quantityList],
-      stakeHolderId: _stakeHolderId,
+      stakeHolderId: _stakeHolderId!,
     );
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode([
         receiving,
         shipping,
       ]),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postPackaging(Packaging packaging) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final currentTimestamp = DateTime.now().millisecondsSinceEpoch;
     final QuantityList quantityListOutputDto = QuantityList(
       quantity: packaging.boxNetWeight,
@@ -228,36 +215,23 @@ class PublishService {
       ),
     );
 
-    final packagingMasterData = MasterData(
-        id: packaging.batchNumber,
-        vocabulary: Vocabulary.epcClass,
-        locale: "en-US",
-        attributes: {
-          "urn:tilkal:platform:mda#boxNetWeight(KG)":
-              packaging.boxNetWeight, // Poids net de la boite saisie
-          "urn:tilkal:platform:mda#marketableSize(G)": packaging
-              .marketableSizeRange.label
-              .removeStringIfContains("g")
-              .removeStringIfContains(" "), // sélectionné
-          "urn:tilkal:platform:mda#bestBeforeDate":
-              packaging.bestBeforeDate.toIso8601String(), // générée
-          "urn:tilkal:platform:mda#freshnessGrade":
-              packaging.freshnessGrade.label, // saisie
-          "urn:tilkal:platform:mda#materialsOfPackaging": [
-            packaging.materialOfPackaging.map((e) => e.label).toList()
-          ], // sélectionné(s)
-          "urn:tilkal:platform:mda#part":
-              packaging.freshFishWhole.label, // saisie
-        });
+    final packagingMasterData = MasterData(id: packaging.batchNumber, vocabulary: Vocabulary.epcClass, locale: "en-US", attributes: {
+      "urn:tilkal:platform:mda#boxNetWeight(KG)": packaging.boxNetWeight, // Poids net de la boite saisie
+      "urn:tilkal:platform:mda#marketableSize(G)": packaging.marketableSizeRange.label.removeStringIfContains("g").removeStringIfContains(" "), // sélectionné
+      "urn:tilkal:platform:mda#bestBeforeDate": packaging.bestBeforeDate.toIso8601String(), // générée
+      "urn:tilkal:platform:mda#freshnessGrade": packaging.freshnessGrade.label, // saisie
+      "urn:tilkal:platform:mda#materialsOfPackaging": [packaging.materialOfPackaging.map((e) => e.label).toList()], // sélectionné(s)
+      "urn:tilkal:platform:mda#part": packaging.freshFishWhole.label, // saisie
+    });
 
     final packagingBizTransaction = BizTransaction.fromBizType(
         bizType: BizTransactionType.sale,
-        stakeHolderId: _stakeHolderId,
+        stakeHolderId: _stakeHolderId!,
         eventTime: DateTime.now(),
         quantityList: [quantityListOutputDto],
         id: "urn:tilkal:platform:sale:$_stakeHolderUnit.000013000000222-$currentTimestamp");
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode([
@@ -265,14 +239,12 @@ class PublishService {
         packagingMasterData,
         packagingBizTransaction,
       ]),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 
   Future<String> postRetail(Retail retail) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null, "Stakeholder ID and unit are required");
     final currentTimestamp = DateTime.now().millisecondsSinceEpoch;
     final QuantityList quantityListDto = QuantityList(
       quantity: retail.boxNetWeight,
@@ -280,23 +252,20 @@ class PublishService {
     );
     final bizTransaction = BizTransaction.fromBizType(
       bizType: BizTransactionType.trade,
-      stakeHolderId: _stakeHolderId,
+      stakeHolderId: _stakeHolderId!,
       eventTime: retail.receptionDate,
       quantityList: [quantityListDto],
       id: 'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
     );
 
     return await authenticatedRequest<String>(
-      _dio,
+      _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode([
         bizTransaction,
       ]),
-      queryParameters: {
-        'channel': _channel,
-        'type': "application/x.tilkal.epcis+json"
-      },
+      queryParameters: {'channel': _channel, 'type': "application/x.tilkal.epcis+json"},
     );
   }
 }

@@ -32,7 +32,6 @@ Future<T> authenticatedRequest<T>(Dio dio, String path,
       'Authorization': 'Bearer $token',
     },
   );
-
   final response = await dio.request<String>(path,
       data: data, options: options, queryParameters: queryParameters);
 

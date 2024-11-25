@@ -1,22 +1,19 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
-import 'package:sea2see_transmission/src/models/base/dto_base.dart';
 
-part 'destination_list.g.dart';
-
-@JsonSerializable()
-class DestinationList extends Equatable implements DtoBase<DestinationList> {
+class DestinationList extends Equatable {
   final String? destination;
   final String? type;
 
   const DestinationList({this.destination, this.type});
 
-  factory DestinationList.fromJson(Map<String, dynamic> json) {
-    return _$DestinationListFromJson(json);
-  }
+  DestinationList.fromJson(Map<String, dynamic> json)
+      : destination = json['destination'] as String?,
+        type = json['type'] as String?;
 
-  @override
-  Map<String, dynamic> toJson() => _$DestinationListToJson(this);
+  Map<String, dynamic> toJson() => {
+        'destination': destination,
+        'type': type,
+      };
 
   DestinationList copyWith({
     String? destination,
@@ -33,8 +30,4 @@ class DestinationList extends Equatable implements DtoBase<DestinationList> {
 
   @override
   List<Object?> get props => [destination];
-
-  @override
-  DestinationList fromJson(Map<String, dynamic> json) =>
-      _$DestinationListFromJson(json);
 }

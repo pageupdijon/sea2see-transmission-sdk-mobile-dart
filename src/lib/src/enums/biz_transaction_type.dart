@@ -3,5 +3,7 @@ enum BizTransactionType {
   trade(value: "trade");
 
   final String value;
+  @override
+  String toString() => value;
   const BizTransactionType({required this.value});
 }

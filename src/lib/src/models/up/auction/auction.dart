@@ -15,4 +15,33 @@ class Auction {
     required this.quantityList,
     this.attributes,
   });
+
+  Auction.fromJson(Map<String, dynamic> json)
+      : id = json['id'] as String,
+        eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        destinationList = (json['destinationList'] as List<dynamic>)
+            .map((e) => DestinationList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        attributes =
+            (json['attributes'] as Map<String, dynamic>).map((string, dyn) {
+          final List<AuctionAttributes> list = (dyn as List<dynamic>)
+              .map(
+                (e) => AuctionAttributes.fromJson(e),
+              )
+              .toList();
+          return MapEntry<String, List<AuctionAttributes>>(string, list);
+        });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'eventTime': eventTime?.toIso8601String(),
+        'quantityList': quantityList,
+        'destinationList': destinationList,
+        'attributes': attributes,
+      };
 }

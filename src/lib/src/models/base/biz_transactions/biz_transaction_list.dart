@@ -1,23 +1,10 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
-import 'package:sea2see_transmission/src/models/base/dto_base.dart';
 
-part 'biz_transaction_list.g.dart';
-
-@JsonSerializable()
-class BizTransactionList extends Equatable
-    implements DtoBase<BizTransactionList> {
+class BizTransactionList extends Equatable {
   final String? type;
   final String? bizTransaction;
 
   const BizTransactionList({this.type, this.bizTransaction});
-
-  factory BizTransactionList.fromJson(Map<String, dynamic> json) {
-    return _$BizTransactionListFromJson(json);
-  }
-
-  @override
-  Map<String, dynamic> toJson() => _$BizTransactionListToJson(this);
 
   BizTransactionList copyWith({
     String? type,
@@ -35,7 +22,12 @@ class BizTransactionList extends Equatable
   @override
   List<Object?> get props => [type, bizTransaction];
 
-  @override
-  BizTransactionList fromJson(Map<String, dynamic> json) =>
-      _$BizTransactionListFromJson(json);
+  BizTransactionList.fromJson(Map<String, dynamic> json)
+      : type = json['type'] as String?,
+        bizTransaction = json['bizTransaction'] as String?;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'type': type,
+        'bizTransaction': bizTransaction,
+      };
 }

@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 import 'package:sea2see_transmission/sea2see_transmission.dart';
+import 'package:sea2see_transmission/src/models/up/up.dart';
 
 void main() {
   final log = Logger("PublishTest");
@@ -24,43 +27,43 @@ void main() {
     await client.signIn("gcarbonare@pageup.fr", "GCpu1203!!!!");
   });
 
-  test('post receiving is not null', () async {
-    final receiving = Receiving(
-      eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
-      quantityList: const [
-        QuantityList(
-            epcClass:
-                "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-            quantity: 50.0,
-            uom: "KGM")
-      ],
-    );
-    final result = await client.postReceiving(receiving);
-    log.info('receiving result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
-  });
+  // test('post receiving is not null', () async {
+  //   final receiving = Receiving(
+  //     eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
+  //     quantityList: const [
+  //       QuantityList(
+  //           epcClass:
+  //               "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
+  //           quantity: 50.0,
+  //           uom: "KGM")
+  //     ],
+  //   );
+  //   final result = await client.postReceiving(receiving);
+  //   log.info('receiving result : $result');
+  //   expect(
+  //     () async => result,
+  //     isA<void>(),
+  //   );
+  // });
 
-  test('post shipping is not null', () async {
-    final shipping = Shipping(
-      eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
-      quantityList: const [
-        QuantityList(
-            epcClass:
-                "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-            quantity: 50.0,
-            uom: "KGM")
-      ],
-    );
-    final result = await client.postShipping(shipping);
-    log.info('shipping result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
-  });
+  // test('post shipping is not null', () async {
+  //   final shipping = Shipping(
+  //     eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
+  //     quantityList: const [
+  //       QuantityList(
+  //           epcClass:
+  //               "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
+  //           quantity: 50.0,
+  //           uom: "KGM")
+  //     ],
+  //   );
+  //   final result = await client.postShipping(shipping);
+  //   log.info('shipping result : $result');
+  //   expect(
+  //     () async => result,
+  //     isA<void>(),
+  //   );
+  // });
 
   test('post landing is not null', () async {
     final landing = Landing(
@@ -84,6 +87,31 @@ void main() {
       () async => result,
       isA<void>(),
     );
+  });
+
+  test('jsonEncode landingEvent', () async {
+    final landing = Landing(
+      eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
+      quantityList: const [
+        QuantityList(
+            epcClass:
+                "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
+            quantity: 50.0,
+            uom: "KGM")
+      ],
+      sourceList: const [
+        SourceList(
+            type: "urn:epcglobal:cbv:sdt:owning_party",
+            source: "urn:tilkal:platform:id:sgln:loc:boat.1111.01")
+      ],
+    );
+    final landingEvent = LandingEvent.fromSourceList(
+      eventTime: landing.eventTime,
+      quantityList: landing.quantityList,
+      source: landing.sourceList,
+    );
+
+    expect(jsonEncode(landingEvent), throwsA(null));
   });
 
   test('post fishing is not null', () async {

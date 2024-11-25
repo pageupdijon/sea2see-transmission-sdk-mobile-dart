@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-part 'fishing_event.g.dart';
-
-@JsonSerializable()
-class FishingEvent extends Equatable implements DtoBase<FishingEvent> {
+class FishingEvent extends Equatable {
   final String kind;
   final String eventType;
   final DateTime? eventTime;
@@ -32,12 +28,41 @@ class FishingEvent extends Equatable implements DtoBase<FishingEvent> {
     this.kind = 'Event',
   });
 
-  factory FishingEvent.fromJson(Map<String, dynamic> json) {
-    return _$FishingEventFromJson(json);
-  }
+  FishingEvent.fromJson(Map<String, dynamic> json)
+      : eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        quantityList = (json['quantityList'] as List<dynamic>?)
+            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        bizLocation = json['bizLocation'] as String?,
+        readPoint = json['readPoint'] as String?,
+        extensions = json['extensions'] == null
+            ? null
+            : Extensions.fromJson(json['extensions'] as Map<String, dynamic>),
+        eventTimeZoneOffset =
+            json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        bizStep = json['bizStep'] as String? ??
+            'urn:epcglobal:cbv:bizstep:commissioning',
+        action = json['action'] as String? ?? 'ADD',
+        disposition =
+            json['disposition'] as String? ?? 'urn:epcglobal:cbv:disp:active',
+        eventType = json['eventType'] as String? ?? 'ObjectEvent',
+        kind = json['kind'] as String? ?? 'Event';
 
-  @override
-  Map<String, dynamic> toJson() => _$FishingEventToJson(this);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'kind': kind,
+        'eventType': eventType,
+        'eventTime': eventTime?.toIso8601String(),
+        'eventTimeZoneOffset': eventTimeZoneOffset,
+        'quantityList': quantityList,
+        'action': action,
+        'bizStep': bizStep,
+        'disposition': disposition,
+        'bizLocation': bizLocation,
+        'readPoint': readPoint,
+        'extensions': extensions,
+      };
 
   FishingEvent copyWith({
     DateTime? eventTime,
@@ -76,8 +101,4 @@ class FishingEvent extends Equatable implements DtoBase<FishingEvent> {
       extensions,
     ];
   }
-
-  @override
-  FishingEvent fromJson(Map<String, dynamic> json) =>
-      _$FishingEventFromJson(json);
 }
