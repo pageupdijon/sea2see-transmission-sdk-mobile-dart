@@ -211,7 +211,6 @@ class PublishService {
   Future<String> postDistribution(Distribution distribution) async {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
-
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
