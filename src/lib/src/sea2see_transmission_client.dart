@@ -103,8 +103,16 @@ base class Sea2seeTransmissionClient {
     return await _publishService.postDistribution(distribution);
   }
 
+  Future<String> postDistributions(List<Distribution> distributions) async {
+    return await _publishService.postDistributions(distributions);
+  }
+
   Future<String> postPackaging(Packaging packaging) async {
     return await _publishService.postPackaging(packaging);
+  }
+
+  Future<String> postPackagings(List<Packaging> packagings) async {
+    return await _publishService.postPackagings(packagings);
   }
 
   Future<String> postRetail(Retail retail) async {
