@@ -335,12 +335,9 @@ class PublishService {
     );
   }
 
-  Future<String> postRetail(Retail retail) async {
-    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
-        "Stakeholder ID and unit are required");
+  String _toRetailEvent(Retail retail) {
     final currentTimestamp = DateTime.now().millisecondsSinceEpoch;
     final QuantityList quantityListDto = QuantityList(
-      quantity: retail.boxNetWeight,
       epcClass: retail.batchNumber,
     );
     final bizTransaction = BizTransaction.fromBizType(
@@ -350,14 +347,40 @@ class PublishService {
       quantityList: [quantityListDto],
       id: 'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
     );
+    return jsonEncode([
+      bizTransaction,
+    ]);
+  }
 
+  Future<String> postRetails(
+    List<Retail> retails,
+  ) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+        "Stakeholder ID and unit are required");
+    List<String> retailEvents = List.empty(growable: true);
+    for (var retail in retails) {
+      retailEvents.add(_toRetailEvent(retail));
+    }
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode([
-        bizTransaction,
-      ]),
+      data: jsonEncode(retailEvents),
+      queryParameters: {
+        'channel': _channel,
+        'type': "application/x.tilkal.epcis+json"
+      },
+    );
+  }
+
+  Future<String> postRetail(Retail retail) async {
+    assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+        "Stakeholder ID and unit are required");
+    return await authenticatedRequest<String>(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      data: _toRetailEvent(retail),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"

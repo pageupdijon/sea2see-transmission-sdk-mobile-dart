@@ -209,7 +209,6 @@ void main() {
   test('post retail is not null', () async {
     final retail = Retail(
       batchNumber: '',
-      boxNetWeight: 500,
       receptionDate: DateTime.now(),
     );
     final result = await client.postRetail(retail);
