@@ -27,6 +27,20 @@ void main() {
     await client.signIn("gcarbonare@pageup.fr", "GCpu1203!!!!");
   });
 
+  test('post packing is not null', () async {
+    final packing = Packing(
+      eventTime: DateTime.now(),
+      epcList: [
+        "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86",
+      ],
+    );
+    final result = await client.postPacking(packing);
+    log.info('landing result : $result');
+    expect(
+      () async => result,
+      isA<void>(),
+    );
+  });
   // test('post receiving is not null', () async {
   //   final receiving = Receiving(
   //     eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
@@ -186,8 +200,8 @@ void main() {
     final packaging = Packaging(
       defaultBatchNumber: '',
       batchNumber: '',
-      freshFishWhole: FreshFishWhole.entire,
-      marketableSizeRange: MarketableSizeRange.threeHundredToFourHundred,
+      freshFishWhole: WholeFishPart.entire,
+      marketableSizeRange: LightMarketableSizeRange.threeHundredToFourHundred,
       materialOfPackaging: const [MaterialOfPackaging.ldpe],
       isTemperatureDuringTransportBetween0and2: true,
       freshnessGrade: FreshnessGrade.a,

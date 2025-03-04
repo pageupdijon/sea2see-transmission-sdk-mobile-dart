@@ -1,10 +1,19 @@
 import 'package:sea2see_transmission/src/enums/enums.dart';
 
+final marketableList = [
+  ...HeavyMarketableSizeRange.values as List<BaseMarketableSizeRange>,
+  ...LightMarketableSizeRange.values as List<BaseMarketableSizeRange>,
+];
+final fishPartList = [
+  ...WholeFishPart.values as List<BaseFishPart>,
+  ...CutFishPart.values as List<BaseFishPart>,
+];
+
 class Packaging {
   final String defaultBatchNumber;
   final String batchNumber;
-  final FreshFishWhole freshFishWhole;
-  final MarketableSizeRange marketableSizeRange;
+  final BaseFishPart freshFishWhole;
+  final BaseMarketableSizeRange marketableSizeRange;
   final List<MaterialOfPackaging> materialOfPackaging;
   final bool isTemperatureDuringTransportBetween0and2;
   final FreshnessGrade freshnessGrade;
@@ -34,9 +43,9 @@ class Packaging {
   Packaging.fromJson(Map<String, dynamic> json)
       : defaultBatchNumber = json['defaultBatchNumber'] as String,
         batchNumber = json['batchNumber'] as String,
-        freshFishWhole = FreshFishWhole.values
+        freshFishWhole = fishPartList
             .firstWhere((e) => e.label == json['freshFishWhole'] as String),
-        marketableSizeRange = MarketableSizeRange.values.firstWhere(
+        marketableSizeRange = marketableList.firstWhere(
             (e) => e.label == json['marketableSizeRange'] as String),
         materialOfPackaging = MaterialOfPackaging.values
             .where((material) => (json['materialOfPackaging'] as List<dynamic>)

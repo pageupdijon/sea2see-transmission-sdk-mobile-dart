@@ -3,6 +3,7 @@ export 'retail/retail.dart';
 export 'packaging/packaging.dart';
 export 'shipping/shipping.dart';
 export 'landing/landing.dart';
+export 'packing/packing.dart';
 export 'fishing/fishing.dart';
 export 'auction/auction.dart';
 export 'auction/auction_attributes.dart';

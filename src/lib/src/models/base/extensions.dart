@@ -14,7 +14,7 @@ class Extensions extends Equatable {
 
   Map<String, dynamic> toJson() => {
         'comments': comments,
-        'properties': properties,
+        if (properties != null) 'properties': properties,
       };
 
   Extensions copyWith({

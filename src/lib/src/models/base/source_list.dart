@@ -11,8 +11,8 @@ class SourceList extends Equatable {
         source = json['source'] as String?;
 
   Map<String, dynamic> toJson() => {
-        'type': type,
-        'source': source,
+        if (type != null) 'type': type,
+        if (source != null) 'source': source,
       };
 
   SourceList copyWith({

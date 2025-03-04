@@ -11,8 +11,8 @@ class DestinationList extends Equatable {
         type = json['type'] as String?;
 
   Map<String, dynamic> toJson() => {
-        'destination': destination,
-        'type': type,
+        if (destination != null) 'destination': destination,
+        if (type != null) 'type': type,
       };
 
   DestinationList copyWith({
