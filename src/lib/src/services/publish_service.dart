@@ -61,9 +61,9 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(
+      data: jsonEncode([
         receivingEvent,
-      ),
+      ]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -83,9 +83,9 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(
+      data: jsonEncode([
         shippingEvent,
-      ),
+      ]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -105,7 +105,7 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(landingEvent),
+      data: jsonEncode([landingEvent]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -172,7 +172,7 @@ class PublishService {
             bizLocation: e.bizLocation,
             readPoint: e.readPoint,
             extensions: Extensions(
-              comments: const [],
+              comments: [e.fishingMethod.toLowerCase()],
               properties: {
                 "fishingMethod": e.fishingMethod,
                 "typeOfBait": e.typeOfBait,
@@ -215,9 +215,9 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(
+      data: jsonEncode([
         auctionBizTransaction,
-      ),
+      ]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -426,7 +426,7 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(retail),
+      data: jsonEncode([retail]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
