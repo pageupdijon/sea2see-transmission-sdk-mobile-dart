@@ -55,15 +55,15 @@ class PublishService {
     final receivingEvent = ReceivingEvent.fromStakeholderId(
       eventTime: receiving.eventTime,
       quantityList: receiving.quantityList,
-      stakeHolderId: _stakeHolderId!,
+      location: receiving.locationId,
     );
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(
+      data: jsonEncode([
         receivingEvent,
-      ),
+      ]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -77,15 +77,15 @@ class PublishService {
     final shippingEvent = ShippingEvent.fromStakeholderId(
       eventTime: shipping.eventTime,
       quantityList: shipping.quantityList,
-      stakeHolderId: _stakeHolderId!,
+      location: shipping.locationId,
     );
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(
+      data: jsonEncode([
         shippingEvent,
-      ),
+      ]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -105,7 +105,7 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(landingEvent),
+      data: jsonEncode([landingEvent]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -119,10 +119,12 @@ class PublishService {
 
     final epcCommissioningStep = PackingEvent(
       eventTime: packing.eventTime,
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
       epcList: packing.epcList,
     );
     final ssccCommissioningStep = PackingEvent(
       eventTime: packing.eventTime,
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
       epcList: [packing.sscc],
     );
     final packingStep = PackingEvent(
@@ -131,14 +133,15 @@ class PublishService {
       eventTime: packing.eventTime,
       parentID: packing.sscc,
       childEPCs: packing.epcList,
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
       extensions: null,
     );
-    final shippingStepSscc =
-        PackingEvent.getShippingEvent(packing.eventTime, [packing.sscc]);
-    final receivingStep =
-        PackingEvent.getReceivingEvent(packing.eventTime, packing.sscc);
-    final shippingStepEpc =
-        PackingEvent.getShippingEvent(packing.eventTime, packing.epcList);
+    final shippingStepSscc = PackingEvent.getShippingEvent(
+        packing.eventTime, [packing.sscc], packing.location);
+    final receivingStep = PackingEvent.getReceivingEvent(
+        packing.eventTime, packing.sscc, packing.location);
+    final shippingStepEpc = PackingEvent.getShippingEvent(
+        packing.eventTime, packing.epcList, packing.location);
     final json = jsonEncode(
       [
         epcCommissioningStep,
@@ -172,12 +175,13 @@ class PublishService {
             bizLocation: e.bizLocation,
             readPoint: e.readPoint,
             extensions: Extensions(
-              comments: const [],
+              comments: [e.fishingMethod.toLowerCase()],
               properties: {
                 "fishingMethod": e.fishingMethod,
                 "typeOfBait": e.typeOfBait,
                 "species": e.species,
                 "speciesPart": e.speciesPart,
+                "tripId": e.tripId,
               },
             ),
           ),
@@ -211,13 +215,23 @@ class PublishService {
       destinationList: auction.destinationList,
       attributes: auction.attributes,
     );
+    final auctionEvent = ShippingEvent.fromStakeholderId(
+        eventTime: auction.eventTime,
+        quantityList: auction.quantityList,
+        location: auction.location,
+        extensions: const Extensions(
+          comments: [
+            "auction",
+          ],
+        ));
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(
+      data: jsonEncode([
         auctionBizTransaction,
-      ),
+        auctionEvent,
+      ]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -233,7 +247,7 @@ class PublishService {
     final receiving = ReceivingEvent.fromStakeholderId(
       eventTime: distribution.receptionDate,
       quantityList: [quantityList],
-      stakeHolderId: _stakeHolderId!,
+      location: distribution.locationId,
       extensions: Extensions(
         comments: const ["distribution"],
         properties: {
@@ -248,7 +262,7 @@ class PublishService {
     final shipping = ShippingEvent.fromStakeholderId(
       eventTime: distribution.transactionDate,
       quantityList: [quantityList],
-      stakeHolderId: _stakeHolderId!,
+      location: distribution.locationId,
     );
     return [
       receiving,
@@ -297,6 +311,7 @@ class PublishService {
       epcClass: packaging.batchNumber,
     );
     final packagingEvent = PackagingEvent(
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:${packaging.locationId}",
       eventTime: DateTime.now(),
       inputQuantityList: packaging.defaultBatchNumber.isNotEmpty
           ? [
@@ -328,16 +343,17 @@ class PublishService {
               packaging.bestBeforeDate.toIso8601String(), // générée
           "urn:tilkal:platform:mda#freshnessGrade":
               packaging.freshnessGrade.label, // saisie
-          "urn:tilkal:platform:mda#materialsOfPackaging": [
-            packaging.materialOfPackaging.map((e) => e.label).toList()
-          ], // sélectionné(s)
+          "urn:tilkal:platform:mda#materialsOfPackaging": packaging
+              .materialOfPackaging
+              .map((e) => e.label)
+              .toList(), // sélectionné(s)
           "urn:tilkal:platform:mda#part":
               packaging.freshFishWhole.label, // saisie
         });
 
     final packagingBizTransaction = BizTransaction.fromBizType(
         bizType: BizTransactionType.sale,
-        stakeHolderId: _stakeHolderId!,
+        locationId: packaging.locationId,
         eventTime: DateTime.now(),
         quantityList: [quantityListOutputDto],
         id: "urn:tilkal:platform:sale:$_stakeHolderUnit.000013000000222-$currentTimestamp");
@@ -390,7 +406,7 @@ class PublishService {
     );
     final bizTransaction = BizTransaction.fromBizType(
       bizType: BizTransactionType.trade,
-      stakeHolderId: _stakeHolderId!,
+      locationId: retail.locationId,
       eventTime: retail.receptionDate,
       quantityList: [quantityListDto],
       id: 'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
@@ -426,7 +442,7 @@ class PublishService {
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode(retail),
+      data: jsonEncode([retail]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"

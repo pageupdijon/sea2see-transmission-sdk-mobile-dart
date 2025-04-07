@@ -29,6 +29,7 @@ void main() {
 
   test('post packing is not null', () async {
     final packing = Packing(
+      location: "",
       eventTime: DateTime.now(),
       epcList: [
         "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86",
@@ -41,43 +42,6 @@ void main() {
       isA<void>(),
     );
   });
-  // test('post receiving is not null', () async {
-  //   final receiving = Receiving(
-  //     eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
-  //     quantityList: const [
-  //       QuantityList(
-  //           epcClass:
-  //               "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-  //           quantity: 50.0,
-  //           uom: "KGM")
-  //     ],
-  //   );
-  //   final result = await client.postReceiving(receiving);
-  //   log.info('receiving result : $result');
-  //   expect(
-  //     () async => result,
-  //     isA<void>(),
-  //   );
-  // });
-
-  // test('post shipping is not null', () async {
-  //   final shipping = Shipping(
-  //     eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
-  //     quantityList: const [
-  //       QuantityList(
-  //           epcClass:
-  //               "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-  //           quantity: 50.0,
-  //           uom: "KGM")
-  //     ],
-  //   );
-  //   final result = await client.postShipping(shipping);
-  //   log.info('shipping result : $result');
-  //   expect(
-  //     () async => result,
-  //     isA<void>(),
-  //   );
-  // });
 
   test('post landing is not null', () async {
     final landing = Landing(
@@ -131,6 +95,7 @@ void main() {
   test('post fishing is not null', () async {
     final fishing = [
       Fishing(
+        tripId: "AZERTYUIOP",
         eventTime: DateTime.parse("2024-10-31T10:18:00.000Z"),
         quantityList: const [
           QuantityList(
@@ -158,7 +123,8 @@ void main() {
   test('post auction is not null', () async {
     final auction = Auction(
         eventTime: DateTime.parse("2024-10-31T14:34:15.763823Z"),
-        id: "urn:tilkal:platform:delivery:CONTRACT_FUSETA_AUCTION_0030385255763",
+        id:
+            "urn:tilkal:platform:delivery:CONTRACT_FUSETA_AUCTION_0030385255763",
         destinationList: const [
           DestinationList(
               destination: "urn:tilkal:platform:id:sgln:loc:buyer.marco")
@@ -170,6 +136,7 @@ void main() {
               quantity: 500.0,
               uom: "KGM")
         ],
+        location: "port.01",
         attributes: const {
           "urn:tilkal:platform:mda#boxes": [
             AuctionAttributes(
@@ -187,7 +154,7 @@ void main() {
   });
 
   test('post distribution is not null', () async {
-    const distribution = Distribution(batchNumber: '');
+    const distribution = Distribution(batchNumber: '', locationId: '');
     final result = await client.postDistribution(distribution);
     log.info('distribution result : $result');
     expect(
@@ -211,6 +178,7 @@ void main() {
       departureDate: DateTime.now(),
       bestBeforeDate: DateTime.now(),
       certifiedBy: "",
+      locationId: "",
     );
     final result = await client.postPackaging(packaging);
     log.info('packaging result : $result');
@@ -224,6 +192,7 @@ void main() {
     final retail = Retail(
       batchNumber: '',
       receptionDate: DateTime.now(),
+      locationId: "",
     );
     final result = await client.postRetail(retail);
     log.info('retail result : $result');

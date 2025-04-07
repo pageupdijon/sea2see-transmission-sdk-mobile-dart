@@ -33,6 +33,7 @@ class RetrieveService {
   // Example API methods
   Future<List<Boat>> getBoats() async {
     assert(_dio != null, "Sdk need to be initialized");
+    //TODO : Process trip ID when avaliable
     final response = await authenticatedRequest<List<Boat>>(
       _dio!,
       _endpoint,
@@ -41,7 +42,7 @@ class RetrieveService {
           .map<Boat>((x) => Boat.fromJson(x))
           .toList() as List<Boat>,
       data:
-          '{"query":"query Boats {\\nlocations(filter:{category:{equalTo:\\"boat\\"}}) {\\n    nodes {\\n      name\\n      rowId\\n      country\\n    }\\n  }\\n}","variables":null,"operationName":null}',
+          '{"query":"query Boats {\\nlocations(filter:{category:{equalTo:\\"boat\\"}}) {\\n    nodes {\\n      name\\n      attributes\\n      rowId\\n      country\\n    }\\n  }\\n}","variables":null,"operationName":null}',
     );
     return response;
   }

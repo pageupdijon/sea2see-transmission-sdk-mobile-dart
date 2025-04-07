@@ -11,7 +11,7 @@ class ReceivingEvent extends Equatable {
   final String bizStep;
   final String disposition;
   final String bizLocation;
-  final List<SourceList> sourceList;
+  final List<SourceList>? sourceList;
   final List<DestinationList>? destinationList;
   final List<BizTransactionList>? bizTransactionList;
   final Extensions extensions;
@@ -19,7 +19,6 @@ class ReceivingEvent extends Equatable {
   const ReceivingEvent({
     required this.eventTime,
     required this.quantityList,
-    required this.destinationList,
     required this.bizLocation,
     this.bizTransactionList,
     this.eventTimeZoneOffset = "+02:00",
@@ -29,15 +28,14 @@ class ReceivingEvent extends Equatable {
     this.kind = 'Event',
     this.eventType = 'ObjectEvent',
     this.extensions = const Extensions(comments: ["receiving_by_buyer"]),
-    this.sourceList = const [
-      SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01'),
-    ],
+    this.sourceList,
+    this.destinationList,
   });
 
-  ReceivingEvent.fromStakeholderId({
+  const ReceivingEvent.fromStakeholderId({
     required this.eventTime,
     required this.quantityList,
-    required String stakeHolderId,
+    required String location,
     this.bizTransactionList,
     this.eventTimeZoneOffset = "+02:00",
     this.action = 'OBSERVE',
@@ -46,14 +44,9 @@ class ReceivingEvent extends Equatable {
     this.kind = 'Event',
     this.eventType = 'ObjectEvent',
     this.extensions = const Extensions(comments: ["receiving_by_buyer"]),
-    this.sourceList = const [
-      SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01'),
-    ],
-  })  : bizLocation = 'urn:tilkal:platform:id:sgln:loc:$stakeHolderId',
-        destinationList = [
-          DestinationList(
-              destination: 'urn:tilkal:platform:id:sgln:loc:$stakeHolderId')
-        ];
+    this.sourceList,
+    this.destinationList,
+  }) : bizLocation = 'urn:tilkal:platform:id:sgln:loc:$location';
 
   ReceivingEvent copyWith({
     DateTime? eventTime,
@@ -121,25 +114,26 @@ class ReceivingEvent extends Equatable {
             ? const Extensions(comments: ["receiving_by_buyer"])
             : Extensions.fromJson(json['extensions'] as Map<String, dynamic>),
         sourceList = (json['sourceList'] as List<dynamic>?)
-                ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
-                .toList() ??
-            const [
-              SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')
-            ];
+            ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
+            .toList();
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'kind': kind,
         'eventType': eventType,
-        'eventTime': eventTime?.toIso8601String(),
-        'eventTimeZoneOffset': eventTimeZoneOffset,
-        'quantityList': quantityList,
+        if (eventTime != null) 'eventTime': eventTime?.toIso8601String(),
+        if (eventTimeZoneOffset != null)
+          'eventTimeZoneOffset': eventTimeZoneOffset,
+        if (quantityList != null) 'quantityList': quantityList,
         'action': action,
         'bizStep': bizStep,
         'disposition': disposition,
         'bizLocation': bizLocation,
-        'sourceList': sourceList,
-        'destinationList': destinationList,
-        'bizTransactionList': bizTransactionList,
+        if (sourceList != null)
+          'sourceList': sourceList?.map((e) => e.toJson()).toList(),
+        if (destinationList != null)
+          'destinationList': destinationList?.map((e) => e.toJson()).toList(),
+        if (bizTransactionList != null)
+          'bizTransactionList': bizTransactionList,
         'extensions': extensions,
       };
 }

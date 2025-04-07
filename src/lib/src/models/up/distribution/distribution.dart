@@ -1,4 +1,5 @@
 class Distribution {
+  final String locationId;
   final String batchNumber;
   final String idDistributor;
   final String idTradingPartner;
@@ -10,6 +11,7 @@ class Distribution {
   final String vehicleId;
 
   const Distribution({
+    required this.locationId,
     required this.batchNumber,
     this.idDistributor = "",
     this.idTradingPartner = "",
@@ -34,7 +36,8 @@ class Distribution {
         weightPackage = (json['weightPackage'] as num?)?.toDouble() ?? 0,
         transportTemperature = json['transportTemperature'] as bool? ?? false,
         certifiedBy = json['certifiedBy'] as String? ?? "",
-        vehicleId = json['vehicleId'] as String? ?? "";
+        vehicleId = json['vehicleId'] as String? ?? "",
+        locationId = json['locationId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'batchNumber': batchNumber,
@@ -46,5 +49,6 @@ class Distribution {
         'transportTemperature': transportTemperature,
         'certifiedBy': certifiedBy,
         'vehicleId': vehicleId,
+        'locationId': locationId,
       };
 }

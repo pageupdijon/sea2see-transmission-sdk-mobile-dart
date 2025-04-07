@@ -17,12 +17,11 @@ class PackagingEvent extends Equatable {
     required this.inputQuantityList,
     required this.outputQuantityList,
     required this.extensions,
+    required this.bizLocation,
     this.kind = 'Event',
     this.eventType = 'TransformationEvent',
     this.eventTimeZoneOffset = "+02:00",
     this.bizStep = "urn:epcglobal:cbv:bizstep:commissioning",
-    this.bizLocation =
-        "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86",
   });
 
   @override
@@ -56,8 +55,7 @@ class PackagingEvent extends Equatable {
             json['eventTimeZoneOffset'] as String? ?? "+02:00",
         bizStep = json['bizStep'] as String? ??
             "urn:epcglobal:cbv:bizstep:commissioning",
-        bizLocation = json['bizLocation'] as String? ??
-            "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86";
+        bizLocation = json['bizLocation'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'kind': kind,

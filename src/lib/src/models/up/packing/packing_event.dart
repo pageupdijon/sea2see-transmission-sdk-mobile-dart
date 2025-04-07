@@ -18,6 +18,7 @@ class PackingEvent extends Equatable {
 
   const PackingEvent({
     required this.eventTime,
+    required this.bizLocation,
     this.epcList,
     this.parentID,
     this.childEPCs,
@@ -26,8 +27,6 @@ class PackingEvent extends Equatable {
     this.eventType = 'ObjectEvent',
     this.action = 'ADD',
     this.bizStep = 'urn:epcglobal:cbv:bizstep:commissioning',
-    this.bizLocation =
-        'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86',
     this.extensions = const Extensions(comments: ["sewing"]),
     this.sourceList,
     this.destinationList,
@@ -63,55 +62,59 @@ class PackingEvent extends Equatable {
     DateTime? eventTime,
     String? eventTimeZoneOffset,
     List<String>? epcList,
+    String? bizLocation,
   }) {
     return PackingEvent(
       eventTime: eventTime ?? this.eventTime,
       eventTimeZoneOffset: eventTimeZoneOffset ?? this.eventTimeZoneOffset,
       epcList: epcList ?? this.epcList,
+      bizLocation: bizLocation ?? this.bizLocation,
     );
   }
 
-  static PackingEvent getShippingEvent(DateTime? eventTime, List<String>? ids) {
+  static PackingEvent getShippingEvent(
+      DateTime? eventTime, List<String>? ids, String location) {
     return PackingEvent(
       eventTime: eventTime,
       epcList: ids,
       bizStep: "urn:epcglobal:cbv:bizstep:shipping",
       action: "OBSERVE",
       extensions: null,
-      sourceList: const [
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:$location",
+      sourceList: [
         SourceList(
           type: "urn:epcglobal:cbv:sdt:owning_party",
-          source:
-              "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86",
+          source: "urn:tilkal:platform:id:sgln:loc:$location",
         )
       ],
-      destinationList: const [
+      destinationList: [
         DestinationList(
           type: "urn:epcglobal:cbv:sdt:owning_party",
-          destination: "urn:tilkal:platform:id:sgln:loc:001.00000",
+          destination: "urn:tilkal:platform:id:sgln:loc:$location",
         )
       ],
     );
   }
 
-  static PackingEvent getReceivingEvent(DateTime? eventTime, String sscc) {
+  static PackingEvent getReceivingEvent(
+      DateTime? eventTime, String sscc, String location) {
     return PackingEvent(
       eventTime: eventTime,
       epcList: [sscc],
       bizStep: "urn:epcglobal:cbv:bizstep:receiving",
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:$location",
       action: "OBSERVE",
       extensions: null,
-      sourceList: const [
+      sourceList: [
         SourceList(
           type: "urn:epcglobal:cbv:sdt:owning_party",
-          source:
-              "urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86",
+          source: "urn:tilkal:platform:id:sgln:loc:$location",
         )
       ],
-      destinationList: const [
+      destinationList: [
         DestinationList(
           type: "urn:epcglobal:cbv:sdt:owning_party",
-          destination: "urn:tilkal:platform:id:sgln:loc:001.00000",
+          destination: "urn:tilkal:platform:id:sgln:loc:$location",
         )
       ],
     );
