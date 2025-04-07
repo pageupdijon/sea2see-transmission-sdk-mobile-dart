@@ -23,8 +23,10 @@ class Packaging {
   final DateTime departureDate;
   final DateTime bestBeforeDate;
   final String certifiedBy;
+  final String locationId;
 
   const Packaging({
+    required this.locationId,
     required this.defaultBatchNumber,
     required this.batchNumber,
     required this.freshFishWhole,
@@ -60,7 +62,8 @@ class Packaging {
         arrivalDate = DateTime.parse(json['arrivalDate'] as String),
         departureDate = DateTime.parse(json['departureDate'] as String),
         bestBeforeDate = DateTime.parse(json['bestBeforeDate'] as String),
-        certifiedBy = json['certifiedBy'] as String;
+        certifiedBy = json['certifiedBy'] as String,
+        locationId = json['locationId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'defaultBatchNumber': defaultBatchNumber,
@@ -77,5 +80,6 @@ class Packaging {
         'departureDate': departureDate.toIso8601String(),
         'bestBeforeDate': bestBeforeDate.toIso8601String(),
         'certifiedBy': certifiedBy,
+        'locationId': locationId,
       };
 }

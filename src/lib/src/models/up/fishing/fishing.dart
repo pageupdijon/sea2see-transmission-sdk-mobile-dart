@@ -9,6 +9,7 @@ class Fishing {
   final String typeOfBait;
   final String species;
   final String speciesPart;
+  final String? tripId;
 
   const Fishing({
     required this.eventTime,
@@ -19,6 +20,7 @@ class Fishing {
     required this.typeOfBait,
     required this.species,
     required this.speciesPart,
+    required this.tripId,
   });
 
   Fishing.fromJson(Map<String, dynamic> json)
@@ -33,7 +35,8 @@ class Fishing {
         fishingMethod = json['fishingMethod'] as String,
         typeOfBait = json['typeOfBait'] as String,
         species = json['species'] as String,
-        speciesPart = json['speciesPart'] as String;
+        speciesPart = json['speciesPart'] as String,
+        tripId = json['tripId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'eventTime': eventTime?.toIso8601String(),
@@ -44,5 +47,6 @@ class Fishing {
         'typeOfBait': typeOfBait,
         'species': species,
         'speciesPart': speciesPart,
+        'tripId': tripId,
       };
 }

@@ -11,14 +11,13 @@ class ShippingEvent extends Equatable {
   final String bizStep;
   final String disposition;
   final String bizLocation;
-  final List<SourceList> sourceList;
+  final List<SourceList>? sourceList;
   final List<DestinationList>? destinationList;
   final List<BizTransactionList>? bizTransactionList;
   final Extensions? extensions;
   const ShippingEvent({
     required this.eventTime,
     required this.quantityList,
-    required this.destinationList,
     required this.bizLocation,
     this.bizTransactionList,
     this.eventTimeZoneOffset = "+02:00",
@@ -27,16 +26,17 @@ class ShippingEvent extends Equatable {
     this.disposition = 'urn:epcglobal:cbv:disp:active',
     this.kind = 'Event',
     this.eventType = 'ObjectEvent',
+    this.destinationList,
     this.sourceList = const [
       SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01'),
     ],
     this.extensions,
   });
 
-  ShippingEvent.fromStakeholderId({
+  const ShippingEvent.fromStakeholderId({
     required this.eventTime,
     required this.quantityList,
-    required String stakeHolderId,
+    required String location,
     this.bizTransactionList,
     this.eventTimeZoneOffset = "+02:00",
     this.action = 'OBSERVE',
@@ -44,15 +44,10 @@ class ShippingEvent extends Equatable {
     this.disposition = 'urn:epcglobal:cbv:disp:active',
     this.kind = 'Event',
     this.eventType = 'ObjectEvent',
-    this.sourceList = const [
-      SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01'),
-    ],
     this.extensions,
-  })  : bizLocation = 'urn:tilkal:platform:id:sgln:loc:$stakeHolderId',
-        destinationList = [
-          DestinationList(
-              destination: 'urn:tilkal:platform:id:sgln:loc:$stakeHolderId')
-        ];
+    this.destinationList,
+    this.sourceList,
+  }) : bizLocation = 'urn:tilkal:platform:id:sgln:loc:$location';
 
   ShippingEvent.fromJson(Map<String, dynamic> json)
       : eventTime = json['eventTime'] == null
@@ -97,10 +92,13 @@ class ShippingEvent extends Equatable {
         'bizStep': bizStep,
         'disposition': disposition,
         'bizLocation': bizLocation,
-        'sourceList': sourceList,
-        'destinationList': destinationList,
-        'bizTransactionList': bizTransactionList,
-        'extensions': extensions,
+        if (sourceList != null)
+          'sourceList': sourceList?.map((e) => e.toJson()).toList(),
+        if (destinationList != null)
+          'destinationList': destinationList?.map((e) => e.toJson()).toList(),
+        if (bizTransactionList != null)
+          'bizTransactionList': bizTransactionList,
+        if (extensions != null) 'extensions': extensions,
       };
 
   ShippingEvent copyWith({

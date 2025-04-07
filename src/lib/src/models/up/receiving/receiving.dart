@@ -6,12 +6,14 @@ class Receiving {
   final List<DestinationList>? destinationList;
   final List<BizTransactionList>? bizTransactionList;
   final Extensions? extensions;
+  final String locationId;
 
   const Receiving({
     required this.eventTime,
     required this.quantityList,
     required this.destinationList,
     required this.bizTransactionList,
+    required this.locationId,
     this.extensions,
   });
 
@@ -26,13 +28,16 @@ class Receiving {
         bizTransactionList = (json['bizTransactionList'] as List<dynamic>?)
             ?.map((e) => BizTransactionList.fromJson(e as Map<String, dynamic>))
             .toList(),
-        extensions = json['extensions'] as Extensions;
+        extensions = json['extensions'] as Extensions,
+        locationId = json['locationId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'eventTime': eventTime!.toIso8601String(),
-        'quantityList': quantityList,
-        'destinationList': destinationList,
-        'bizTransactionList': bizTransactionList,
-        'extensions': extensions,
+        if (quantityList != null) 'quantityList': quantityList,
+        if (destinationList != null) 'destinationList': destinationList,
+        if (bizTransactionList != null)
+          'bizTransactionList': bizTransactionList,
+        if (extensions != null) 'extensions': extensions,
+        'locationId': locationId,
       };
 }

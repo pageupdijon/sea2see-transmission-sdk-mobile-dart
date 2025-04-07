@@ -10,8 +10,8 @@ class BizTransaction extends Equatable {
   final String type;
   final String? bizLocation;
   final List<QuantityList>? quantityList;
-  final List<SourceList> sourceList;
-  final List<DestinationList> destinationList;
+  final List<SourceList>? sourceList;
+  final List<DestinationList>? destinationList;
   final List<String>? activityList;
   final Map<String, List<dynamic>>? attributes;
 
@@ -20,17 +20,13 @@ class BizTransaction extends Equatable {
       required this.quantityList,
       required this.id,
       required this.type,
-      required this.destinationList,
       this.activityList,
       this.eventTimeZoneOffset = "+02:00",
       this.bizLocation =
           'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86',
       this.kind = 'Biztransaction',
-      this.sourceList = const [
-        SourceList(
-            source:
-                'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86'),
-      ],
+      this.sourceList,
+      this.destinationList,
       this.attributes});
 
   BizTransaction.fromBizType({
@@ -38,24 +34,15 @@ class BizTransaction extends Equatable {
     required this.quantityList,
     required this.id,
     required BizTransactionType bizType,
-    required String stakeHolderId,
+    required String locationId,
     this.eventTimeZoneOffset = "+02:00",
-    this.bizLocation =
-        'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86',
     this.kind = 'Biztransaction',
-    this.sourceList = const [
-      SourceList(
-          source:
-              'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86'),
-    ],
     this.attributes,
+    this.destinationList,
+    this.sourceList,
   })  : type = "urn:tilkal:platform:btt:${bizType.value}",
-        activityList = ["urn:tilkal:platform:activity:${bizType.value}"],
-        destinationList = [
-          DestinationList(
-              destination:
-                  'urn:tilkal:platform:id:sgln:loc:smartwater-customer.$stakeHolderId')
-        ];
+        bizLocation = "urn:tilkal:platform:id:sgln:loc:$locationId",
+        activityList = ["urn:tilkal:platform:activity:${bizType.value}"];
   BizTransaction.fromJson(Map<String, dynamic> json)
       : eventTime = json['eventTime'] == null
             ? null
@@ -77,13 +64,8 @@ class BizTransaction extends Equatable {
             'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86',
         kind = json['kind'] as String? ?? 'Biztransaction',
         sourceList = (json['sourceList'] as List<dynamic>?)
-                ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
-                .toList() ??
-            const [
-              SourceList(
-                  source:
-                      'urn:tilkal:platform:id:sgln:loc:smartwater-facility.23a26d9b-3f3c-44b3-9367-5499c7813d86')
-            ],
+            ?.map((e) => SourceList.fromJson(e as Map<String, dynamic>))
+            .toList(),
         attributes = (json['attributes'] as Map<String, dynamic>?)?.map(
           (k, e) => MapEntry(k, e as List<dynamic>),
         );
@@ -91,15 +73,18 @@ class BizTransaction extends Equatable {
   Map<String, dynamic> toJson() => <String, dynamic>{
         'id': id,
         'kind': kind,
-        'eventTime': eventTime?.toIso8601String(),
-        'eventTimeZoneOffset': eventTimeZoneOffset,
+        if (eventTime != null) 'eventTime': eventTime?.toIso8601String(),
+        if (eventTimeZoneOffset != null)
+          'eventTimeZoneOffset': eventTimeZoneOffset,
         'type': type,
-        'bizLocation': bizLocation,
-        'quantityList': quantityList,
-        'sourceList': sourceList,
-        'destinationList': destinationList,
-        'activityList': activityList,
-        'attributes': attributes,
+        if (bizLocation != null) 'bizLocation': bizLocation,
+        if (quantityList != null) 'quantityList': quantityList,
+        if (sourceList != null)
+          'sourceList': sourceList?.map((e) => e.toJson()).toList(),
+        if (destinationList != null)
+          'destinationList': destinationList?.map((e) => e.toJson()).toList(),
+        if (activityList != null) 'activityList': activityList,
+        if (attributes != null) 'attributes': attributes,
       };
 
   BizTransaction copyWith({

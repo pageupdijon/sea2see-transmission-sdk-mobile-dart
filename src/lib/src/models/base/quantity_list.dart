@@ -24,7 +24,7 @@ class QuantityList extends Equatable {
 
   Map<String, dynamic> toJson() => {
         'epcClass': epcClass,
-        'quantity': quantity,
+        if (quantity != null) 'quantity': quantity,
         'uom': uom,
       };
 

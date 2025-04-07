@@ -7,12 +7,14 @@ class Auction {
   final List<QuantityList>? quantityList;
   final List<DestinationList> destinationList;
   final Map<String, List<AuctionAttributes>>? attributes;
+  final String location;
 
   const Auction({
     required this.eventTime,
     required this.id,
     required this.destinationList,
     required this.quantityList,
+    required this.location,
     this.attributes,
   });
 
@@ -27,6 +29,7 @@ class Auction {
         destinationList = (json['destinationList'] as List<dynamic>)
             .map((e) => DestinationList.fromJson(e as Map<String, dynamic>))
             .toList(),
+        location = json['location'] as String,
         attributes =
             (json['attributes'] as Map<String, dynamic>).map((string, dyn) {
           final List<AuctionAttributes> list = (dyn as List<dynamic>)
@@ -42,6 +45,7 @@ class Auction {
         'eventTime': eventTime?.toIso8601String(),
         'quantityList': quantityList,
         'destinationList': destinationList,
+        'location': location,
         'attributes': attributes,
       };
 }

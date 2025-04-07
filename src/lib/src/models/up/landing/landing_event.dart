@@ -12,7 +12,7 @@ class LandingEvent extends Equatable {
   final String disposition;
   final String bizLocation;
   final List<SourceList>? sourceList;
-  final List<DestinationList> destinationList;
+  final List<DestinationList>? destinationList;
   final Extensions extensions;
 
   const LandingEvent({

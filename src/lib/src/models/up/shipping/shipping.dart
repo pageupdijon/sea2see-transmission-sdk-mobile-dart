@@ -5,12 +5,14 @@ class Shipping {
   final List<QuantityList>? quantityList;
   final List<DestinationList>? destinationList;
   final List<BizTransactionList>? bizTransactionList;
+  final String locationId;
 
   const Shipping({
     required this.eventTime,
     required this.quantityList,
     required this.destinationList,
     required this.bizTransactionList,
+    required this.locationId,
   });
 
   Shipping.fromJson(Map<String, dynamic> json)
@@ -23,12 +25,15 @@ class Shipping {
             .toList(),
         bizTransactionList = (json['bizTransactionList'] as List<dynamic>?)
             ?.map((e) => BizTransactionList.fromJson(e as Map<String, dynamic>))
-            .toList();
+            .toList(),
+        locationId = json['locationId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'eventTime': eventTime!.toIso8601String(),
         'quantityList': quantityList,
         'destinationList': destinationList,
-        'bizTransactionList': bizTransactionList,
+        if (bizTransactionList != null)
+          'bizTransactionList': bizTransactionList,
+        'locationId': locationId,
       };
 }
