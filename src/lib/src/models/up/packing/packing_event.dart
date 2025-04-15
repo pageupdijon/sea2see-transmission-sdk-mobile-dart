@@ -13,8 +13,6 @@ class PackingEvent extends Equatable {
   final String bizStep;
   final String bizLocation;
   final Extensions? extensions;
-  final List<SourceList>? sourceList;
-  final List<DestinationList>? destinationList;
 
   const PackingEvent({
     required this.eventTime,
@@ -28,8 +26,6 @@ class PackingEvent extends Equatable {
     this.action = 'ADD',
     this.bizStep = 'urn:epcglobal:cbv:bizstep:commissioning',
     this.extensions = const Extensions(comments: ["sewing"]),
-    this.sourceList,
-    this.destinationList,
   });
 
   PackingEvent.fromJson(Map<String, dynamic> json)
@@ -50,13 +46,7 @@ class PackingEvent extends Equatable {
             'urn:tilkal:platform:id:sgln:loc:port.01',
         extensions = json['extensions'] == null
             ? const Extensions(comments: ["receiving_at_port"])
-            : Extensions.fromJson(json['extensions'] as Map<String, dynamic>),
-        sourceList = (json['sourceList'] as List<dynamic>?)
-            ?.map((e) => SourceList.fromJson(e))
-            .toList(),
-        destinationList = (json['destinationList'] as List<dynamic>?)
-            ?.map((e) => DestinationList.fromJson(e))
-            .toList();
+            : Extensions.fromJson(json['extensions'] as Map<String, dynamic>);
 
   PackingEvent copyWith({
     DateTime? eventTime,
@@ -81,18 +71,6 @@ class PackingEvent extends Equatable {
       action: "OBSERVE",
       extensions: null,
       bizLocation: "urn:tilkal:platform:id:sgln:loc:$location",
-      sourceList: [
-        SourceList(
-          type: "urn:epcglobal:cbv:sdt:owning_party",
-          source: "urn:tilkal:platform:id:sgln:loc:$location",
-        )
-      ],
-      destinationList: [
-        DestinationList(
-          type: "urn:epcglobal:cbv:sdt:owning_party",
-          destination: "urn:tilkal:platform:id:sgln:loc:$location",
-        )
-      ],
     );
   }
 
@@ -105,18 +83,6 @@ class PackingEvent extends Equatable {
       bizLocation: "urn:tilkal:platform:id:sgln:loc:$location",
       action: "OBSERVE",
       extensions: null,
-      sourceList: [
-        SourceList(
-          type: "urn:epcglobal:cbv:sdt:owning_party",
-          source: "urn:tilkal:platform:id:sgln:loc:$location",
-        )
-      ],
-      destinationList: [
-        DestinationList(
-          type: "urn:epcglobal:cbv:sdt:owning_party",
-          destination: "urn:tilkal:platform:id:sgln:loc:$location",
-        )
-      ],
     );
   }
 
@@ -133,10 +99,6 @@ class PackingEvent extends Equatable {
         'bizStep': bizStep,
         'bizLocation': bizLocation,
         if (extensions != null) 'extensions': extensions?.toJson(),
-        if (sourceList != null)
-          'sourceList': sourceList?.map((e) => e.toJson()).toList(),
-        if (destinationList != null)
-          'destinationList': destinationList?.map((e) => e.toJson()).toList(),
       };
 
   @override

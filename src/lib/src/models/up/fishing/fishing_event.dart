@@ -14,7 +14,7 @@ class FishingEvent extends Equatable {
   final String? readPoint;
   final Extensions? extensions;
 
-  const FishingEvent({
+  const FishingEvent({ 
     required this.eventTime,
     required this.quantityList,
     required this.bizLocation,

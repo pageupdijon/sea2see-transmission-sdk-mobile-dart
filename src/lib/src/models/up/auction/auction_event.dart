@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
-class FishingEvent extends Equatable {
+class AuctionEvent extends Equatable {
   final String kind;
   final String eventType;
   final DateTime? eventTime;
@@ -14,7 +14,7 @@ class FishingEvent extends Equatable {
   final String? readPoint;
   final Extensions? extensions;
 
-  const FishingEvent({
+  const AuctionEvent({
     required this.eventTime,
     required this.quantityList,
     required this.bizLocation,
@@ -28,7 +28,7 @@ class FishingEvent extends Equatable {
     this.kind = 'Event',
   });
 
-  FishingEvent.fromJson(Map<String, dynamic> json)
+  AuctionEvent.fromJson(Map<String, dynamic> json)
       : eventTime = json['eventTime'] == null
             ? null
             : DateTime.parse(json['eventTime'] as String),
@@ -65,7 +65,7 @@ class FishingEvent extends Equatable {
         //TODO : Extension -> Comment -> Auction
       };
 
-  FishingEvent copyWith({
+  AuctionEvent copyWith({
     DateTime? eventTime,
     String? eventTimeZoneOffset,
     List<QuantityList>? quantityList,
@@ -73,7 +73,7 @@ class FishingEvent extends Equatable {
     String? readPoint,
     Extensions? extensions,
   }) {
-    return FishingEvent(
+    return AuctionEvent(
       eventTime: eventTime ?? this.eventTime,
       eventTimeZoneOffset: eventTimeZoneOffset ?? this.eventTimeZoneOffset,
       quantityList: quantityList ?? this.quantityList,

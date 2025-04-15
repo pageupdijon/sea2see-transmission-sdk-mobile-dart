@@ -87,7 +87,7 @@ class RetrieveService {
           .map<Buyer>((x) => Buyer.fromJson(x))
           .toList() as List<Buyer>,
       data:
-          '{"query":"query Buyers {locations(filter:{category:{equalTo:\\"buyer\\"}}) {nodes {displayId\\nrowId\\ncountry}}}","variables":null,"operationName":null}',
+          '{"query":"query Buyers {locations(filter:{category:{equalTo:\\"buyer\\"}}) {nodes {\\nattributes\\nrowId\\ncountry}}}","variables":null,"operationName":null}',
     );
     return response;
   }

@@ -11,7 +11,7 @@ class Packing {
     required this.eventTime,
     required this.epcList,
   }) : sscc =
-            "urn:tilkal:platform:id:sscc:obj:AGNOUNDA:${DateFormat('yyyyMMdd').format(eventTime!) + eventTime.millisecondsSinceEpoch.toString()}";
+            "urn:tilkal:platform:id:sscc:obj:AGNOUNDA.${DateFormat('yyyyMMdd').format(eventTime!) + eventTime.millisecondsSinceEpoch.toString()}";
 
   Packing.fromJson(
     Map<String, dynamic> json,

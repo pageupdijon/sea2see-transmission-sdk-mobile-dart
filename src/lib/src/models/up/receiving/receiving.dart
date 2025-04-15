@@ -28,7 +28,7 @@ class Receiving {
         bizTransactionList = (json['bizTransactionList'] as List<dynamic>?)
             ?.map((e) => BizTransactionList.fromJson(e as Map<String, dynamic>))
             .toList(),
-        extensions = json['extensions'] as Extensions,
+        extensions = json['extensions'] as Extensions?,
         locationId = json['locationId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{

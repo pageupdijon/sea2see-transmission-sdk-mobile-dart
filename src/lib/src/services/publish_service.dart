@@ -101,11 +101,22 @@ class PublishService {
       quantityList: landing.quantityList,
       source: landing.sourceList,
     );
+    final commissioningSizing = LandingEvent.fromSourceList(
+      eventTime: landing.eventTime,
+      bizStep: 'urn:epcglobal:cbv:bizstep:commissioning',
+      quantityList: landing.quantityList,
+      source: landing.sourceList,
+      extensions: const Extensions(
+        comments: [
+          "sizing",
+        ],
+      ),
+    );
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
       method: 'POST',
-      data: jsonEncode([landingEvent]),
+      data: jsonEncode([landingEvent, commissioningSizing]),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json"
@@ -312,7 +323,7 @@ class PublishService {
     );
     final packagingEvent = PackagingEvent(
       bizLocation: "urn:tilkal:platform:id:sgln:loc:${packaging.locationId}",
-      eventTime: DateTime.now(),
+      eventTime: packaging.packagingDate,
       inputQuantityList: packaging.defaultBatchNumber.isNotEmpty
           ? [
               {"epcClass": packaging.defaultBatchNumber}
@@ -354,7 +365,7 @@ class PublishService {
     final packagingBizTransaction = BizTransaction.fromBizType(
         bizType: BizTransactionType.sale,
         locationId: packaging.locationId,
-        eventTime: DateTime.now(),
+        eventTime: packaging.arrivalDate,
         quantityList: [quantityListOutputDto],
         id: "urn:tilkal:platform:sale:$_stakeHolderUnit.000013000000222-$currentTimestamp");
     return [

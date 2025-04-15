@@ -19,8 +19,8 @@ class Packaging {
   final FreshnessGrade freshnessGrade;
   final double boxNetWeight;
   final int pieces;
+  final DateTime packagingDate;
   final DateTime arrivalDate;
-  final DateTime departureDate;
   final DateTime bestBeforeDate;
   final String certifiedBy;
   final String locationId;
@@ -36,8 +36,8 @@ class Packaging {
     required this.freshnessGrade,
     required this.boxNetWeight,
     required this.pieces,
+    required this.packagingDate,
     required this.arrivalDate,
-    required this.departureDate,
     required this.bestBeforeDate,
     required this.certifiedBy,
   });
@@ -59,8 +59,8 @@ class Packaging {
             .firstWhere((e) => e.label == json['freshnessGrade'] as String),
         boxNetWeight = (json['boxNetWeight'] as num).toDouble(),
         pieces = (json['pieces'] as num).toInt(),
+        packagingDate = DateTime.parse(json['packagingDate'] as String),
         arrivalDate = DateTime.parse(json['arrivalDate'] as String),
-        departureDate = DateTime.parse(json['departureDate'] as String),
         bestBeforeDate = DateTime.parse(json['bestBeforeDate'] as String),
         certifiedBy = json['certifiedBy'] as String,
         locationId = json['locationId'] as String;
@@ -76,8 +76,8 @@ class Packaging {
         'freshnessGrade': freshnessGrade.label,
         'boxNetWeight': boxNetWeight,
         'pieces': pieces,
+        'packagingDate': packagingDate.toIso8601String(),
         'arrivalDate': arrivalDate.toIso8601String(),
-        'departureDate': departureDate.toIso8601String(),
         'bestBeforeDate': bestBeforeDate.toIso8601String(),
         'certifiedBy': certifiedBy,
         'locationId': locationId,
