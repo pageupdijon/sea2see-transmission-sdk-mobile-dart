@@ -53,7 +53,7 @@ class PublishService {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
     final receivingEvent = ReceivingEvent.fromStakeholderId(
-      eventTime: receiving.eventTime,
+      eventTime: receiving.eventTime?.toUtc(),
       quantityList: receiving.quantityList,
       location: receiving.locationId,
     );
@@ -75,7 +75,7 @@ class PublishService {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
     final shippingEvent = ShippingEvent.fromStakeholderId(
-      eventTime: shipping.eventTime,
+      eventTime: shipping.eventTime?.toUtc(),
       quantityList: shipping.quantityList,
       location: shipping.locationId,
     );
@@ -97,12 +97,12 @@ class PublishService {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
     final landingEvent = LandingEvent.fromSourceList(
-      eventTime: landing.eventTime,
+      eventTime: landing.eventTime?.toUtc(),
       quantityList: landing.quantityList,
       source: landing.sourceList,
     );
     final commissioningSizing = LandingEvent.fromSourceList(
-      eventTime: landing.eventTime,
+      eventTime: landing.eventTime?.toUtc(),
       bizStep: 'urn:epcglobal:cbv:bizstep:commissioning',
       quantityList: landing.quantityList,
       source: landing.sourceList,
@@ -127,32 +127,50 @@ class PublishService {
   Future<String> postPacking(Packing packing) async {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
+    DateTime? epcCommissioningTime;
+    DateTime? ssccCommissioningTime;
+    DateTime? packingTime;
+    DateTime? shippingSsccTime;
+    DateTime? receivingTime;
+    DateTime? shippingEpcTime;
+    if (packing.eventTime != null) {
+      epcCommissioningTime = packing.eventTime!.toUtc();
+      ssccCommissioningTime =
+          packing.eventTime!.toUtc().add(const Duration(seconds: 1));
+      packingTime = packing.eventTime!.toUtc().add(const Duration(seconds: 2));
+      shippingSsccTime =
+          packing.eventTime!.toUtc().add(const Duration(seconds: 3));
+      receivingTime =
+          packing.eventTime!.toUtc().add(const Duration(seconds: 4));
+      shippingEpcTime =
+          packing.eventTime!.toUtc().add(const Duration(seconds: 5));
+    }
 
     final epcCommissioningStep = PackingEvent(
-      eventTime: packing.eventTime,
+      eventTime: epcCommissioningTime,
       bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
       epcList: packing.epcList,
     );
     final ssccCommissioningStep = PackingEvent(
-      eventTime: packing.eventTime,
+      eventTime: ssccCommissioningTime,
       bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
       epcList: [packing.sscc],
     );
     final packingStep = PackingEvent(
+      eventTime: packingTime,
       eventType: "AggregationEvent",
       bizStep: "urn:epcglobal:cbv:bizstep:packing",
-      eventTime: packing.eventTime,
       parentID: packing.sscc,
       childEPCs: packing.epcList,
       bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
       extensions: null,
     );
     final shippingStepSscc = PackingEvent.getShippingEvent(
-        packing.eventTime, [packing.sscc], packing.location);
+        shippingSsccTime, [packing.sscc], packing.location);
     final receivingStep = PackingEvent.getReceivingEvent(
-        packing.eventTime, packing.sscc, packing.location);
+        receivingTime, packing.sscc, packing.location);
     final shippingStepEpc = PackingEvent.getShippingEvent(
-        packing.eventTime, packing.epcList, packing.location);
+        shippingEpcTime, packing.epcList, packing.location);
     final json = jsonEncode(
       [
         epcCommissioningStep,
@@ -181,7 +199,7 @@ class PublishService {
     final fishingEvents = fishing
         .map(
           (e) => FishingEvent(
-            eventTime: e.eventTime,
+            eventTime: e.eventTime?.toUtc(),
             quantityList: e.quantityList,
             bizLocation: e.bizLocation,
             readPoint: e.readPoint,
@@ -218,7 +236,7 @@ class PublishService {
     final auctionBizTransaction = BizTransaction(
       id: auction.id,
       type: "Auction",
-      eventTime: auction.eventTime,
+      eventTime: auction.eventTime?.toUtc(),
       quantityList: auction.quantityList,
       sourceList: const [
         SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')
@@ -227,7 +245,7 @@ class PublishService {
       attributes: auction.attributes,
     );
     final auctionEvent = ShippingEvent.fromStakeholderId(
-        eventTime: auction.eventTime,
+        eventTime: auction.eventTime?.toUtc(),
         quantityList: auction.quantityList,
         location: auction.location,
         extensions: const Extensions(
@@ -256,7 +274,7 @@ class PublishService {
       epcClass: distribution.batchNumber,
     );
     final receiving = ReceivingEvent.fromStakeholderId(
-      eventTime: distribution.receptionDate,
+      eventTime: distribution.receptionDate?.toUtc(),
       quantityList: [quantityList],
       location: distribution.locationId,
       extensions: Extensions(
@@ -271,7 +289,7 @@ class PublishService {
     );
 
     final shipping = ShippingEvent.fromStakeholderId(
-      eventTime: distribution.transactionDate,
+      eventTime: distribution.transactionDate?.toUtc(),
       quantityList: [quantityList],
       location: distribution.locationId,
     );
@@ -323,7 +341,7 @@ class PublishService {
     );
     final packagingEvent = PackagingEvent(
       bizLocation: "urn:tilkal:platform:id:sgln:loc:${packaging.locationId}",
-      eventTime: packaging.packagingDate,
+      eventTime: packaging.packagingDate.toUtc(),
       inputQuantityList: packaging.defaultBatchNumber.isNotEmpty
           ? [
               {"epcClass": packaging.defaultBatchNumber}
@@ -365,7 +383,7 @@ class PublishService {
     final packagingBizTransaction = BizTransaction.fromBizType(
         bizType: BizTransactionType.sale,
         locationId: packaging.locationId,
-        eventTime: packaging.arrivalDate,
+        eventTime: packaging.arrivalDate.toUtc(),
         quantityList: [quantityListOutputDto],
         id: "urn:tilkal:platform:sale:$_stakeHolderUnit.000013000000222-$currentTimestamp");
     return [
@@ -418,7 +436,7 @@ class PublishService {
     final bizTransaction = BizTransaction.fromBizType(
       bizType: BizTransactionType.trade,
       locationId: retail.locationId,
-      eventTime: retail.receptionDate,
+      eventTime: retail.receptionDate.toUtc(),
       quantityList: [quantityListDto],
       id: 'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
     );
