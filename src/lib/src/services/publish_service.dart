@@ -96,13 +96,21 @@ class PublishService {
   Future<String> postLanding(Landing landing) async {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
+
+    DateTime? landingEventTime;
+    DateTime? commissioningSizingTime;
+    if (landing.eventTime != null) {
+      landingEventTime = landing.eventTime!.toUtc();
+      commissioningSizingTime =
+          landing.eventTime!.toUtc().add(const Duration(seconds: 1));
+    }
     final landingEvent = LandingEvent.fromSourceList(
-      eventTime: landing.eventTime?.toUtc(),
+      eventTime: landingEventTime,
       quantityList: landing.quantityList,
       source: landing.sourceList,
     );
     final commissioningSizing = LandingEvent.fromSourceList(
-      eventTime: landing.eventTime?.toUtc(),
+      eventTime: commissioningSizingTime,
       bizStep: 'urn:epcglobal:cbv:bizstep:commissioning',
       quantityList: landing.quantityList,
       source: landing.sourceList,
@@ -233,10 +241,17 @@ class PublishService {
   ) async {
     assert(_dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
         "Stakeholder ID and unit are required");
+    DateTime? auctionBizTransactionTime;
+    DateTime? auctionEventTime;
+    if (auction.eventTime != null) {
+      auctionBizTransactionTime = auction.eventTime!.toUtc();
+      auctionEventTime =
+          auction.eventTime!.toUtc().add(const Duration(seconds: 1));
+    }
     final auctionBizTransaction = BizTransaction(
       id: auction.id,
       type: "Auction",
-      eventTime: auction.eventTime?.toUtc(),
+      eventTime: auctionBizTransactionTime,
       quantityList: auction.quantityList,
       sourceList: const [
         SourceList(source: 'urn:tilkal:platform:id:sgln:loc:port.01')
@@ -245,12 +260,12 @@ class PublishService {
       attributes: auction.attributes,
     );
     final auctionEvent = ShippingEvent.fromStakeholderId(
-        eventTime: auction.eventTime?.toUtc(),
+        eventTime: auctionEventTime,
         quantityList: auction.quantityList,
         location: auction.location,
         extensions: const Extensions(
           comments: [
-            "auction",
+            "auction", //Trade
           ],
         ));
     return await authenticatedRequest<String>(
@@ -440,6 +455,15 @@ class PublishService {
       quantityList: [quantityListDto],
       id: 'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
     );
+    // final auctionEvent = ShippingEvent.fromStakeholderId(
+    //     eventTime: auctionEventTime,
+    //     quantityList: auction.quantityList,
+    //     location: auction.location,
+    //     extensions: const Extensions(
+    //       comments: [
+    //         "auction", //Trade
+    //       ],
+    //     ));
     return [bizTransaction];
   }
 
