@@ -37,10 +37,7 @@ void main() {
     );
     final result = await client.postPacking(packing);
     log.info('landing result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 
   test('post landing is not null', () async {
@@ -48,23 +45,22 @@ void main() {
       eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
       quantityList: const [
         QuantityList(
-            epcClass:
-                "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-            quantity: 50.0,
-            uom: "KGM")
+          epcClass:
+              "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
+          quantity: 50.0,
+          uom: "KGM",
+        ),
       ],
       sourceList: const [
         SourceList(
-            type: "urn:epcglobal:cbv:sdt:owning_party",
-            source: "urn:tilkal:platform:id:sgln:loc:boat.1111.01")
+          type: "urn:epcglobal:cbv:sdt:owning_party",
+          source: "urn:tilkal:platform:id:sgln:loc:boat.1111.01",
+        ),
       ],
     );
     final result = await client.postLanding(landing);
     log.info('landing result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 
   test('jsonEncode landingEvent', () async {
@@ -72,15 +68,17 @@ void main() {
       eventTime: DateTime.parse("2024-10-31T13:18:00.000Z"),
       quantityList: const [
         QuantityList(
-            epcClass:
-                "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-            quantity: 50.0,
-            uom: "KGM")
+          epcClass:
+              "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
+          quantity: 50.0,
+          uom: "KGM",
+        ),
       ],
       sourceList: const [
         SourceList(
-            type: "urn:epcglobal:cbv:sdt:owning_party",
-            source: "urn:tilkal:platform:id:sgln:loc:boat.1111.01")
+          type: "urn:epcglobal:cbv:sdt:owning_party",
+          source: "urn:tilkal:platform:id:sgln:loc:boat.1111.01",
+        ),
       ],
     );
     final landingEvent = LandingEvent.fromSourceList(
@@ -99,10 +97,11 @@ void main() {
         eventTime: DateTime.parse("2024-10-31T10:18:00.000Z"),
         quantityList: const [
           QuantityList(
-              epcClass:
-                  "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
-              quantity: 50.0,
-              uom: "KGM")
+            epcClass:
+                "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0050381304426",
+            quantity: 50.0,
+            uom: "KGM",
+          ),
         ],
         bizLocation: "urn:tilkal:platform:id:sgln:loc:port.01",
         readPoint: "urn:tilkal:platform:id:sgln:loc:region.Sotavento",
@@ -110,57 +109,47 @@ void main() {
         typeOfBait: "Dead",
         species: "Octopus",
         speciesPart: "Gutted",
-      )
+      ),
     ];
     final result = await client.postFishing(fishing);
     log.info('fishing result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 
   test('post auction is not null', () async {
     final auction = Auction(
-        eventTime: DateTime.parse("2024-10-31T14:34:15.763823Z"),
-        id:
-            "urn:tilkal:platform:delivery:CONTRACT_FUSETA_AUCTION_0030385255763",
-        destinationList: const [
-          DestinationList(
-              destination: "urn:tilkal:platform:id:sgln:loc:buyer.marco")
+      eventTime: DateTime.parse("2024-10-31T14:34:15.763823Z"),
+      id: "urn:tilkal:platform:delivery:CONTRACT_FUSETA_AUCTION_0030385255763",
+      destinationList: const [
+        DestinationList(
+          destination: "urn:tilkal:platform:id:sgln:loc:buyer.marco",
+        ),
+      ],
+      quantityList: const [
+        QuantityList(
+          epcClass:
+              "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0060383530594",
+          quantity: 500.0,
+          uom: "KGM",
+        ),
+      ],
+      location: "port.01",
+      attributes: const {
+        "urn:tilkal:platform:mda#boxes": [
+          AuctionAttributes(boxNumber: "006", estimatedPricePaidToBoat: 5),
         ],
-        quantityList: const [
-          QuantityList(
-              epcClass:
-                  "urn:tilkal:platform:id:lgtin:class:fuseta.000001.0060383530594",
-              quantity: 500.0,
-              uom: "KGM")
-        ],
-        location: "port.01",
-        attributes: const {
-          "urn:tilkal:platform:mda#boxes": [
-            AuctionAttributes(
-              boxNumber: "006",
-              estimatedPricePaidToBoat: 5,
-            )
-          ]
-        });
+      },
+    );
     final result = await client.postAuction(auction);
     log.info('auction result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 
   test('post distribution is not null', () async {
     const distribution = Distribution(batchNumber: '', locationId: '');
     final result = await client.postDistribution(distribution);
     log.info('distribution result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 
   test('post packaging is not null', () async {
@@ -176,16 +165,13 @@ void main() {
       pieces: 10,
       packagingDate: DateTime.now(),
       arrivalDate: DateTime.now(),
-      bestBeforeDate: DateTime.now(),
+      bestBeforeDate: "",
       certifiedBy: "",
       locationId: "",
     );
     final result = await client.postPackaging(packaging);
     log.info('packaging result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 
   test('post retail is not null', () async {
@@ -196,9 +182,6 @@ void main() {
     );
     final result = await client.postRetail(retail);
     log.info('retail result : $result');
-    expect(
-      () async => result,
-      isA<void>(),
-    );
+    expect(() async => result, isA<void>());
   });
 }

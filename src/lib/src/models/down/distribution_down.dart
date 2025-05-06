@@ -12,7 +12,7 @@ class DistributionDown {
   final int? pieces;
   final DateTime? arrivalDate;
   final DateTime? departureDate;
-  final DateTime? bestBeforeDate;
+  final String? bestBeforeDate;
   final String? certifiedBy;
   final PackagingDown packagingInfo;
 
@@ -57,14 +57,14 @@ class DistributionDown {
           if (event['eventStep'] == 'commissioning') {
             pieces =
                 event['eventAttributes']?["properties"]?['pieces'] ?? pieces;
-            certifiedBy = event['eventAttributes']?["properties"]
-                    ?['certifiedBy'] ??
+            certifiedBy =
+                event['eventAttributes']?["properties"]?['certifiedBy'] ??
                 certifiedBy;
             arrivalDate = event['eventTime'] ?? arrivalDate;
           } else if (event['eventStep'] == 'shipping') {
             departureDate = event['eventTime'] ?? departureDate;
-            isTemperatureDuringTransportBetween0and2 = event['eventAttributes']
-                    ?['isTemperatureOfTransportBetween0and2'] ??
+            isTemperatureDuringTransportBetween0and2 =
+                event['eventAttributes']?['isTemperatureOfTransportBetween0and2'] ??
                 isTemperatureDuringTransportBetween0and2;
           }
         } catch (e) {
@@ -104,17 +104,22 @@ class DistributionDown {
       freshFishWhole: fishPartList.firstWhereOrNull(
         (element) => element.label == freshFishWhole,
       ),
-      bestBeforeDate:
-          bestBeforeDate != null ? DateTime.parse(bestBeforeDate) : null,
-      freshnessGrade: FreshnessGrade.values
-          .firstWhereOrNull((element) => element.label == freshnessGrade),
+      bestBeforeDate: bestBeforeDate,
+      freshnessGrade: FreshnessGrade.values.firstWhereOrNull(
+        (element) => element.label == freshnessGrade,
+      ),
       boxNetWeight: boxNetWeight?.toDouble() ?? 0,
-      materialOfPackaging: materialOfPackaging
-          ?.map((e) => MaterialOfPackaging.values
-              .firstWhere((element) => element.label == e as String))
-          .toList(),
-      marketableSizeRange: marketableList
-          .firstWhereOrNull((element) => element.value == marketableSizeRange),
+      materialOfPackaging:
+          materialOfPackaging
+              ?.map(
+                (e) => MaterialOfPackaging.values.firstWhere(
+                  (element) => element.label == e as String,
+                ),
+              )
+              .toList(),
+      marketableSizeRange: marketableList.firstWhereOrNull(
+        (element) => element.value == marketableSizeRange,
+      ),
       isTemperatureDuringTransportBetween0and2:
           isTemperatureDuringTransportBetween0and2,
       pieces: pieces,
@@ -123,18 +128,18 @@ class DistributionDown {
   }
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'certifiedBy': certifiedBy,
-        'arrivalDate': arrivalDate,
-        'departureDate': departureDate,
-        'freshFishWhole': freshFishWhole,
-        'bestBeforeDate': bestBeforeDate,
-        'freshnessGrade': freshnessGrade,
-        'boxNetWeight': boxNetWeight,
-        'materialOfPackaging': materialOfPackaging,
-        'marketableSizeRange': marketableSizeRange,
-        'isTemperatureDuringTransportBetween0and2':
-            isTemperatureDuringTransportBetween0and2,
-        'pieces': pieces,
-        'packagingInfo': packagingInfo,
-      };
+    'certifiedBy': certifiedBy,
+    'arrivalDate': arrivalDate,
+    'departureDate': departureDate,
+    'freshFishWhole': freshFishWhole,
+    'bestBeforeDate': bestBeforeDate,
+    'freshnessGrade': freshnessGrade,
+    'boxNetWeight': boxNetWeight,
+    'materialOfPackaging': materialOfPackaging,
+    'marketableSizeRange': marketableSizeRange,
+    'isTemperatureDuringTransportBetween0and2':
+        isTemperatureDuringTransportBetween0and2,
+    'pieces': pieces,
+    'packagingInfo': packagingInfo,
+  };
 }
