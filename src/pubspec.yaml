@@ -1,12 +1,12 @@
 name: sea2see_transmission
 description: "A new Flutter package project."
-version: 0.1.47
+version: 0.1.48
 publish_to: https://pageup.jfrog.io/artifactory/api/pub/flutter-local
 repository: https://github.com/pageupdijon/sea2see-transmission-sdk-mobile-dart
 
 environment:
-  sdk: ^3.5.1
-  flutter: ">=1.17.0"
+  sdk: ^3.7.0
+  flutter: ^3.29.0
 
 dependencies:
   amazon_cognito_identity_dart_2: ^3.7.0
