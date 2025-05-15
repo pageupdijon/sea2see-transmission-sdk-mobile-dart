@@ -127,4 +127,139 @@ class RetrieveService {
     );
     return RetailDown.fromJson(response, batchNumber);
   }
+
+  Future<List<FinalProduct>> getFinalProducts() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['assets']['nodes']
+          .map<FinalProduct>((x) => FinalProduct.fromJson(x))
+          .toList() as List<FinalProduct>,
+      data:
+          '{"query":"query FinalProducts {assets(filter:{isComponent:{equalTo:false}}) {nodes {rowId\\ncategory\\ndescriptionShort}}}","variables":null,"operationName":null}',
+        );
+    return response;
+  }
+
+  Future<List<FishProduct>> getFishProducts() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['assets']['nodes']
+          .map<FishProduct>((x) => FishProduct.fromJson(x))
+          .toList() as List<FishProduct>,
+      data:
+          '{"query":"query FishProducts {assets(filter:{isComponent:{equalTo:true}}) {nodes {rowId\\ncategory\\ndescriptionShort}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<Vessel>> getVessels() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<Vessel>((x) => Vessel.fromJson(x))
+          .toList() as List<Vessel>,
+      data:
+          '{"query":"query Vessels {locations(filter:{category:{equalTo:\\"Vessels of transportation\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<PortOfLoading>> getPortsOfLoading() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<PortOfLoading>((x) => PortOfLoading.fromJson(x))
+          .toList() as List<PortOfLoading>,
+      data:
+          '{"query":"query PortsOfLoading {locations(filter:{category:{equalTo:\\"Port of loading\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<PortOfDischarge>> getPortsOfDischarge() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<PortOfDischarge>((x) => PortOfDischarge.fromJson(x))
+          .toList() as List<PortOfDischarge>,
+      data:
+          '{"query":"query PortsOfDischarge {locations(filter:{category:{equalTo:\\"Port of discharge\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<Factory>> getFactories() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<Factory>((x) => Factory.fromJson(x))
+          .toList() as List<Factory>,
+      data:
+          '{"query":"query Factories {locations(filter:{category:{equalTo:\\"Factory\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<Consignee>> getConsignees() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<Consignee>((x) => Consignee.fromJson(x))
+          .toList() as List<Consignee>,
+      data:
+          '{"query":"query Consignees {locations(filter:{category:{equalTo:\\"Consignees\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<Boat>> getFishingBoat() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<Boat>((x) => Boat.fromJson(x))
+          .toList() as List<Boat>,
+      data:
+          '{"query":"query FishingBoats {locations(filter:{category:{equalTo:\\"Boat\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
+
+  Future<List<TransportCompany>> getTransportCompanies() async {
+    assert(_dio != null, "Sdk need to be initialized");
+    final response = await authenticatedRequest(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      parser: (result) => result['data']['locations']['nodes']
+          .map<TransportCompany>((x) => TransportCompany.fromJson(x))
+          .toList() as List<TransportCompany>,
+      data:
+          '{"query":"query TransportCompanies {locations(filter:{category:{equalTo:\\"Société de transport maritime\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
+    );
+    return response;
+  }
 }

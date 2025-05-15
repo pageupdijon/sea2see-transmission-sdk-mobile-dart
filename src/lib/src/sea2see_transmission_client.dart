@@ -79,6 +79,42 @@ base class Sea2seeTransmissionClient {
     return await _retrieveService.getRetail(batchNumber);
   }
 
+  Future<List<FinalProduct>> getFinalProducts() async {
+    return await _retrieveService.getFinalProducts();
+  }
+
+  Future<List<FishProduct>> getFishProducts() async {
+    return await _retrieveService.getFishProducts();
+  }
+
+  Future<List<Vessel>> getVessels() async {
+    return await _retrieveService.getVessels();
+  }
+
+  Future<List<PortOfLoading>> getPortsOfLoading() async {
+    return await _retrieveService.getPortsOfLoading();
+  }
+
+  Future<List<PortOfDischarge>> getPortsOfDischarge() async {
+    return await _retrieveService.getPortsOfDischarge();
+  }
+
+  Future<List<Factory>> getFactories() async {
+    return await _retrieveService.getFactories();
+  }
+
+  Future<List<Consignee>> getConsignees() async {
+    return await _retrieveService.getConsignees();
+  }
+
+  Future<List<Boat>> getFishingBoat() async {
+    return await _retrieveService.getFishingBoat();
+  }
+
+  Future<List<TransportCompany>> getTransportCompanies() async {
+    return await _retrieveService.getTransportCompanies();
+  }
+
   Future<String> postReceiving(Receiving receiving) async {
     return await _publishService.postReceiving(receiving);
   }
