@@ -233,15 +233,15 @@ class RetrieveService {
     return response;
   }
 
-  Future<List<Boat>> getFishingBoats() async {
+  Future<List<FishingBoat>> getFishingBoats() async {
     assert(_dio != null, "Sdk need to be initialized");
     final response = await authenticatedRequest(
       _dio!,
       _endpoint,
       method: 'POST',
       parser: (result) => result['data']['locations']['nodes']
-          .map<Boat>((x) => Boat.fromJson(x))
-          .toList() as List<Boat>,
+          .map<Boat>((x) => FishingBoat.fromJson(x))
+          .toList() as List<FishingBoat>,
       data:
           '{"query":"query FishingBoats {locations(filter:{category:{equalTo:\\"Boat\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
     );

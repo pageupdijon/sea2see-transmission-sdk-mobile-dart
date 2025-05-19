@@ -107,7 +107,7 @@ base class Sea2seeTransmissionClient {
     return await _retrieveService.getConsignees();
   }
 
-  Future<List<Boat>> getFishingBoats() async {
+  Future<List<FishingBoat>> getFishingBoats() async {
     return await _retrieveService.getFishingBoats();
   }
 
