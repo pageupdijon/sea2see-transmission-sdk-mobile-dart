@@ -233,7 +233,7 @@ class RetrieveService {
     return response;
   }
 
-  Future<List<Boat>> getFishingBoat() async {
+  Future<List<Boat>> getFishingBoats() async {
     assert(_dio != null, "Sdk need to be initialized");
     final response = await authenticatedRequest(
       _dio!,
