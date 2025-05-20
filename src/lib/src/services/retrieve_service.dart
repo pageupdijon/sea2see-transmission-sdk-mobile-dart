@@ -240,7 +240,7 @@ class RetrieveService {
       _endpoint,
       method: 'POST',
       parser: (result) => result['data']['locations']['nodes']
-          .map<Boat>((x) => FishingBoat.fromJson(x))
+          .map<FishingBoat>((x) => FishingBoat.fromJson(x))
           .toList() as List<FishingBoat>,
       data:
           '{"query":"query FishingBoats {locations(filter:{category:{equalTo:\\"Boat\\"}}) {nodes {rowId\\nname}}}","variables":null,"operationName":null}',
