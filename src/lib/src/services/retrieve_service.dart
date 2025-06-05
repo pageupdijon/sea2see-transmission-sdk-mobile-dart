@@ -138,7 +138,7 @@ class RetrieveService {
           .map<FinalProduct>((x) => FinalProduct.fromJson(x))
           .toList() as List<FinalProduct>,
       data:
-          '{"query":"query FinalProducts {assets(filter:{isComponent:{equalTo:false}}) {nodes {rowId\\ncategory\\ndescriptionShort}}}","variables":null,"operationName":null}',
+          '{"query":"query FinalProducts {assets(filter:{isComponent:{equalTo:false},and:[{category:{greaterThan:\\"\\"}},{descriptionShort:{greaterThan:\\"\\"}}]}) {nodes {rowId\\ncategory\\ndescriptionShort}}}","variables":null,"operationName":null}',
         );
     return response;
   }
