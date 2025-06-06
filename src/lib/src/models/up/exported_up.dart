@@ -8,3 +8,4 @@ export 'fishing/fishing.dart';
 export 'auction/auction.dart';
 export 'distribution/distribution.dart';
 export 'auction/auction_attributes.dart';
+export 'fish_acquisition/fish_acquisition.dart';

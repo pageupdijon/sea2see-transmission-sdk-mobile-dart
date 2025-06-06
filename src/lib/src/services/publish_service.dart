@@ -212,6 +212,85 @@ class PublishService {
     );
   }
 
+  Future<String> postFishAcquisition(FishAcquisition fishAcquisition) async {
+    assert(
+      _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+      "Stakeholder ID and unit are required",
+    );
+
+    final speciesAndBatchNumber =
+        "${fishAcquisition.fishProduct.rowId.replaceAll('*', '')}.${fishAcquisition.batchNumber}";
+
+    final harvestEvent = FishAcquisitionEvent.commissioningHarvest(
+      eventTime: fishAcquisition.dateOfLanding.toUtc(),
+      fishingVesselId: fishAcquisition.fishingBoat.rowId,
+      faoCatchArea:
+          "urn:tilkal:platform:id:FAO.${fishAcquisition.faoCatchArea}",
+      speciesAndCertificate: speciesAndBatchNumber,
+      fishingCountry: fishAcquisition.countryOfFishing,
+    );
+
+    final receivingEvent = FishAcquisitionEvent.receiving(
+      eventTime: fishAcquisition.dateOfIssue.toUtc(),
+      factoryId:
+          fishAcquisition.factory?.rowId ??
+          "urn:tilkal:platform:id:sgln:loc:diversomare.asiservy",
+      fishingVesselId: fishAcquisition.fishingBoat.rowId,
+      speciesAndBatchNumber: speciesAndBatchNumber,
+      estimatedWeight: fishAcquisition.fishWeight,
+      conservationMode: fishAcquisition.conservationMode,
+    );
+
+    final catchCertificate = FishAcquisitionEvent.certificate(
+      certificateId:
+          "urn:tilkal:platform:certif:CATCH.${fishAcquisition.catchCertificateNumber}",
+      certificateType: "CATCH",
+      eventTime: fishAcquisition.dateOfLanding.toUtc(),
+      batchNumber: speciesAndBatchNumber,
+    );
+
+    final originCertificate = FishAcquisitionEvent.certificate(
+      certificateId:
+          "urn:tilkal:platform:certif:ORIGIN.${fishAcquisition.certificateOfOriginNumber}",
+      certificateType: "ORIGIN",
+      eventTime: fishAcquisition.dateOfLanding.toUtc(),
+      batchNumber: speciesAndBatchNumber,
+    );
+
+    final annexCertificate = FishAcquisitionEvent.certificate(
+      certificateId:
+          "urn:tilkal:platform:certif:ANNEX.${fishAcquisition.annex}",
+      certificateType: "ANNEX",
+      eventTime: fishAcquisition.dateOfIssue.toUtc(),
+      batchNumber: speciesAndBatchNumber,
+    );
+
+    final events = [
+      harvestEvent,
+      receivingEvent,
+      catchCertificate,
+      originCertificate,
+    ];
+
+    events.add(annexCertificate);
+
+    /*TODO: Envoyer le vrai message*/
+    print("Fish Acquisition Events: $events");
+
+    return "oui";
+
+    // return await authenticatedRequest<String>(
+    //   _dio!,
+    //   _endpoint,
+    //   method: 'POST',
+    //   data: jsonEncode(events),
+    //   queryParameters: {
+    //     'channel': _channel,
+    //     'type': "application/x.tilkal.epcis+json",
+    //   },
+    // );
+  }
+
   Future<String> postFishing(List<Fishing> fishing) async {
     assert(
       _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,

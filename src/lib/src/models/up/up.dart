@@ -11,3 +11,5 @@ export 'receiving/receiving_event.dart';
 export 'retail/retail.dart';
 export 'shipping/shipping.dart';
 export 'shipping/shipping_event.dart';
+export 'fish_acquisition/fish_acquisition.dart';
+export 'fish_acquisition/fish_acquisition_event.dart';
