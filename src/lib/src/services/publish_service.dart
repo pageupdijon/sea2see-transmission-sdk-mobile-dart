@@ -283,21 +283,16 @@ class PublishService {
 
     events.add(annexCertificate);
 
-    /*TODO: Envoyer le vrai message*/
-    print("Fish Acquisition Events: $events");
-
-    return "oui";
-
-    // return await authenticatedRequest<String>(
-    //   _dio!,
-    //   _endpoint,
-    //   method: 'POST',
-    //   data: jsonEncode(events),
-    //   queryParameters: {
-    //     'channel': _channel,
-    //     'type': "application/x.tilkal.epcis+json",
-    //   },
-    // );
+    return await authenticatedRequest<String>(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      data: jsonEncode(events),
+      queryParameters: {
+        'channel': _channel,
+        'type': "application/x.tilkal.epcis+json",
+      },
+    );
   }
 
   Future<String> postFishing(List<Fishing> fishing) async {
