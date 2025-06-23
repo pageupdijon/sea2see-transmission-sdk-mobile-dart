@@ -247,6 +247,9 @@ class PublishService {
       certificateType: "CATCH",
       eventTime: fishAcquisition.dateOfLanding.toUtc(),
       batchNumber: speciesAndBatchNumber,
+      attachments: [
+        Attachment(id: "CATCH.${fishAcquisition.catchCertificateNumber}", name: "CATCH.${fishAcquisition.catchCertificateNumber}.pdf", type: "application/pdf"),
+      ]
     );
 
     final originCertificate = FishAcquisitionEvent.certificate(
@@ -255,6 +258,9 @@ class PublishService {
       certificateType: "ORIGIN",
       eventTime: fishAcquisition.dateOfLanding.toUtc(),
       batchNumber: speciesAndBatchNumber,
+      attachments: [
+        Attachment(id: "ORIGIN.${fishAcquisition.certificateOfOriginNumber}", name: "ORIGIN.${fishAcquisition.certificateOfOriginNumber}.pdf", type: "application/pdf"),
+      ]
     );
 
     final annexCertificate = FishAcquisitionEvent.certificate(
@@ -263,6 +269,9 @@ class PublishService {
       certificateType: "ANNEX",
       eventTime: fishAcquisition.dateOfIssue.toUtc(),
       batchNumber: speciesAndBatchNumber,
+      attachments: [
+        Attachment(id: "ANNEX.${fishAcquisition.annex}", name: "ANNEX.${fishAcquisition.annex}.pdf", type: "application/pdf"),
+      ]
     );
 
     final events = [

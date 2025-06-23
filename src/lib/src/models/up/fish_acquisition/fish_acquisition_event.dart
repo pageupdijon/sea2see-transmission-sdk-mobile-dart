@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:sea2see_transmission/sea2see_transmission.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 
 class FishAcquisitionEvent extends Equatable {
@@ -97,7 +98,13 @@ class FishAcquisitionEvent extends Equatable {
     required String certificateType,
     required DateTime eventTime,
     required String batchNumber,
+    List<Attachment>? attachments,
   }) {
+    final attributes = <String, String>{
+      "urn:tilkal:platform:mda#certificateType": certificateType,
+      if (attachments != null && attachments.isNotEmpty)
+        "urn:tilkal:platform:mda#attachment": attachments.map((a) => a.toJson()).toList().toString(),
+    };
     return FishAcquisitionEvent(
       kind: "Biztransaction",
       id: certificateId,
@@ -105,9 +112,7 @@ class FishAcquisitionEvent extends Equatable {
       eventTime: eventTime,
       disposition: "None",
       epcList: [batchNumber],
-      attributes: {
-        "urn:tilkal:platform:mda#certificateType": certificateType
-      },
+      attributes: attributes,
       bizStep: null,
       bizLocation: null,
       readPoint: null,
@@ -117,42 +122,42 @@ class FishAcquisitionEvent extends Equatable {
   }
 
   FishAcquisitionEvent.fromJson(Map<String, dynamic> json)
-    : kind = json['kind'] as String,
-      eventID = json['eventID'] as String?,
-      id = json['id'] as String?,
-      eventType = json['eventType'] as String?,
-      type = json['type'] as String?,
-      eventTime = json['eventTime'] == null
-          ? null
-          : DateTime.parse(json['eventTime'] as String),
-      eventTimeZoneOffset = json['eventTimeZoneOffset'] as String? ?? "+02:00",
-      bizLocation = json['bizLocation'] as String?,
-      readPoint = json['readPoint'] as String?,
-      bizStep = json['bizStep'] as String?,
-      disposition = json['disposition'] as String?,
-      action = json['action'] as String?,
-      quantityList = json['quantityList'] == null
-          ? null
-          : (json['quantityList'] as List<dynamic>)
-              .map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      epcList = json['epcList'] == null
-          ? null
-          : (json['epcList'] as List<dynamic>).map((e) => e as String).toList(),
-      extensions = (json['extensions'] as Map<String, dynamic>?)
-          ?.map((key, value) => MapEntry(key, value.toString())),
-      attributes = (json['attributes'] as Map<String, dynamic>?)
-          ?.map((key, value) => MapEntry(key, value.toString())),
-      sourceList = json['sourceList'] == null
-          ? null
-          : (json['sourceList'] as List<dynamic>)
-              .map((e) => SourceItem.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      destinationList = json['destinationList'] == null
-          ? null
-          : (json['destinationList'] as List<dynamic>)
-              .map((e) => DestinationItem.fromJson(e as Map<String, dynamic>))
-              .toList();
+      : kind = json['kind'] as String,
+        eventID = json['eventID'] as String?,
+        id = json['id'] as String?,
+        eventType = json['eventType'] as String?,
+        type = json['type'] as String?,
+        eventTime = json['eventTime'] == null
+            ? null
+            : DateTime.parse(json['eventTime'] as String),
+        eventTimeZoneOffset = json['eventTimeZoneOffset'] as String? ?? "+02:00",
+        bizLocation = json['bizLocation'] as String?,
+        readPoint = json['readPoint'] as String?,
+        bizStep = json['bizStep'] as String?,
+        disposition = json['disposition'] as String?,
+        action = json['action'] as String?,
+        quantityList = json['quantityList'] == null
+            ? null
+            : (json['quantityList'] as List<dynamic>)
+                .map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+                .toList(),
+        epcList = json['epcList'] == null
+            ? null
+            : (json['epcList'] as List<dynamic>).map((e) => e as String).toList(),
+        extensions = (json['extensions'] as Map<String, dynamic>?)
+            ?.map((key, value) => MapEntry(key, value.toString())),
+        attributes = (json['attributes'] as Map<String, dynamic>?)
+            ?.map((key, value) => MapEntry(key, value.toString())),
+        sourceList = json['sourceList'] == null
+            ? null
+            : (json['sourceList'] as List<dynamic>)
+                .map((e) => SourceItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+        destinationList = json['destinationList'] == null
+            ? null
+            : (json['destinationList'] as List<dynamic>)
+                .map((e) => DestinationItem.fromJson(e as Map<String, dynamic>))
+                .toList();
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> json = <String, dynamic>{
@@ -182,25 +187,25 @@ class FishAcquisitionEvent extends Equatable {
 
   @override
   List<Object?> get props => [
-    kind,
-    eventID,
-    id,
-    eventType, 
-    type,
-    eventTime,
-    eventTimeZoneOffset,
-    bizLocation,
-    readPoint,
-    bizStep,
-    disposition,
-    action,
-    quantityList,
-    epcList,
-    extensions,
-    attributes,
-    sourceList,
-    destinationList,
-  ];
+        kind,
+        eventID,
+        id,
+        eventType,
+        type,
+        eventTime,
+        eventTimeZoneOffset,
+        bizLocation,
+        readPoint,
+        bizStep,
+        disposition,
+        action,
+        quantityList,
+        epcList,
+        extensions,
+        attributes,
+        sourceList,
+        destinationList,
+      ];
 }
 
 class SourceItem {

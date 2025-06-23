@@ -14,3 +14,4 @@ export 'final_product.dart';
 export 'fish_product.dart';
 export 'fishing_boat.dart';
 export 'transport_company.dart';
+export 'attachment.dart';
