@@ -1,6 +1,6 @@
 name: sea2see_transmission
 description: "A new Flutter package project."
-version: 0.1.61
+version: 0.1.62
 publish_to: https://pageup.jfrog.io/artifactory/api/pub/flutter-local
 repository: https://github.com/pageupdijon/sea2see-transmission-sdk-mobile-dart
 
