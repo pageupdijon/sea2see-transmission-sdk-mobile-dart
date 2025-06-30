@@ -740,6 +740,52 @@ class PublishService {
     );
   }
 
+  Future<String> postPackingList(PackingList packingList) async {
+    assert(
+      _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+      "Stakeholder ID and unit are required",
+    );
+
+    final certificate = PackingListEvent.certificate(
+      dateOfShipment: packingList.dateOfShipment.toUtc(),
+      packingListNumber: packingList.packingListNumber,
+      containerNumber: packingList.containerNumber,
+    );
+
+    final aggregationEvent = [];
+
+    packingList.canningList!.map(
+      (canning) {
+        aggregationEvent.add(
+          PackingListEvent.aggregationEvent(
+        packingListNumber: packingList.packingListNumber,
+        containerNumber: packingList.containerNumber,
+        dateOfShipment: packingList.dateOfShipment.toUtc(),
+        processedProductName: canning.processedProduct!.descriptionShort,
+        processedQuantity: canning.processedQuantity.toInt().toString(),
+        rawFishBatchNumber: canning.rawFishBatchNumber,
+          ),
+        );
+      }
+    );
+
+    final packingEvent = [
+      certificate,
+      ...aggregationEvent,
+    ];
+
+    return await authenticatedRequest<String>(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      data: jsonEncode(packingEvent),
+      queryParameters: {
+        'channel': _channel,
+        'type': "application/x.tilkal.epcis+json",
+      },
+    );
+  }
+
   Future<String> postFishing(List<Fishing> fishing) async {
     assert(
       _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,

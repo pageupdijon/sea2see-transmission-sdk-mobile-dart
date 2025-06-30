@@ -10,3 +10,4 @@ export 'distribution/distribution.dart';
 export 'auction/auction_attributes.dart';
 export 'fish_acquisition/fish_acquisition.dart';
 export 'canning/canning.dart';
+export 'packing_list/packing_list.dart';

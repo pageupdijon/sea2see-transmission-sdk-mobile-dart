@@ -15,3 +15,5 @@ export 'fish_acquisition/fish_acquisition.dart';
 export 'fish_acquisition/fish_acquisition_event.dart';
 export 'canning/canning.dart';
 export 'canning/canning_event.dart';
+export 'packing_list/packing_list_event.dart';
+export 'packing_list/packing_list.dart';
