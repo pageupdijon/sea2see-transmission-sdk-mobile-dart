@@ -752,27 +752,22 @@ class PublishService {
       containerNumber: packingList.containerNumber,
     );
 
-    final aggregationEvent = [];
+    final packingEvent = [
+      certificate
+    ];
 
-    packingList.canningList!.map(
-      (canning) {
-        aggregationEvent.add(
+    for (var canning in packingList.canningList!) {
+        packingEvent.add(
           PackingListEvent.aggregationEvent(
-        packingListNumber: packingList.packingListNumber,
-        containerNumber: packingList.containerNumber,
-        dateOfShipment: packingList.dateOfShipment.toUtc(),
-        processedProductName: canning.processedProduct!.descriptionShort,
-        processedQuantity: canning.processedQuantity.toInt().toString(),
-        rawFishBatchNumber: canning.rawFishBatchNumber,
+            packingListNumber: packingList.packingListNumber,
+            containerNumber: packingList.containerNumber,
+            dateOfShipment: packingList.dateOfShipment.toUtc(),
+            processedProductName: canning.processedProduct!.descriptionShort,
+            processedQuantity: canning.processedQuantity.toInt().toString(),
+            rawFishBatchNumber: canning.rawFishBatchNumber,
           ),
         );
       }
-    );
-
-    final packingEvent = [
-      certificate,
-      ...aggregationEvent,
-    ];
 
     return await authenticatedRequest<String>(
       _dio!,

@@ -101,6 +101,29 @@ class PackingListEvent extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> json = {'kind': kind};
+
+    if (eventID != null) json['eventID'] = eventID;
+    if (id != null) json['id'] = id;
+    if (eventType != null) json['eventType'] = eventType;
+    if (type != null) json['type'] = type;
+    if (eventTime != null) json['eventTime'] = eventTime!.toIso8601String();
+    json['eventTimeZoneOffset'] = eventTimeZoneOffset;
+    if (bizLocation != null) json['bizLocation'] = bizLocation;
+    if (readPoint != null) json['readPoint'] = readPoint;
+    if (bizStep != null) json['bizStep'] = bizStep;
+    if (disposition != null) json['disposition'] = disposition;
+    if (action != null) json['action'] = action;
+    if (childQuantityList != null) json['childQuantityList'] = childQuantityList;
+    if (epcList != null) json['epcList'] = epcList;
+    if (extensions != null) json['extensions'] = extensions;
+    if (attributes != null) json['attributes'] = attributes;
+    if (parentID != null) json['parentID'] = parentID;
+
+    return json;
+  }
+
   @override
   List<Object?> get props => [
     kind,
