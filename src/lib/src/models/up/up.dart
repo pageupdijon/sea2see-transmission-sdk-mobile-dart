@@ -17,3 +17,5 @@ export 'canning/canning.dart';
 export 'canning/canning_event.dart';
 export 'packing_list/packing_list_event.dart';
 export 'packing_list/packing_list.dart';
+export 'tuna_shipping/tuna_shipping.dart';
+export 'tuna_shipping/tuna_shipping_event.dart';

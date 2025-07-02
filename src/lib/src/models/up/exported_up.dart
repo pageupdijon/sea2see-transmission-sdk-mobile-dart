@@ -11,3 +11,4 @@ export 'auction/auction_attributes.dart';
 export 'fish_acquisition/fish_acquisition.dart';
 export 'canning/canning.dart';
 export 'packing_list/packing_list.dart';
+export 'tuna_shipping/tuna_shipping.dart';

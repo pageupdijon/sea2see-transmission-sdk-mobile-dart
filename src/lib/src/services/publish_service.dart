@@ -11,6 +11,8 @@ import 'package:sea2see_transmission/src/common/shared.dart';
 import 'package:sea2see_transmission/src/common/extensions.dart';
 import 'package:sea2see_transmission/src/models/up/packing/packing.dart';
 import 'package:sea2see_transmission/src/models/up/packing/packing_event.dart';
+import 'package:sea2see_transmission/src/models/up/tuna_shipping/tuna_shipping.dart';
+import 'package:sea2see_transmission/src/models/up/tuna_shipping/tuna_shipping_event.dart';
 
 class PublishService {
   static const _endpoint = "/evt";
@@ -752,28 +754,95 @@ class PublishService {
       containerNumber: packingList.containerNumber,
     );
 
-    final packingEvent = [
-      certificate
-    ];
+    final packingEvent = [certificate];
 
     for (var canning in packingList.canningList!) {
-        packingEvent.add(
-          PackingListEvent.aggregationEvent(
-            packingListNumber: packingList.packingListNumber,
-            containerNumber: packingList.containerNumber,
-            dateOfShipment: packingList.dateOfShipment.toUtc(),
-            processedProductName: canning.processedProduct!.descriptionShort,
-            processedQuantity: canning.processedQuantity.toInt().toString(),
-            rawFishBatchNumber: canning.rawFishBatchNumber,
-          ),
-        );
-      }
+      packingEvent.add(
+        PackingListEvent.aggregationEvent(
+          packingListNumber: packingList.packingListNumber,
+          containerNumber: packingList.containerNumber,
+          dateOfShipment: packingList.dateOfShipment.toUtc(),
+          processedProductName: canning.processedProduct!.descriptionShort,
+          processedQuantity: canning.processedQuantity.toInt().toString(),
+          rawFishBatchNumber: canning.rawFishBatchNumber,
+        ),
+      );
+    }
 
     return await authenticatedRequest<String>(
       _dio!,
       _endpoint,
       method: 'POST',
       data: jsonEncode(packingEvent),
+      queryParameters: {
+        'channel': _channel,
+        'type': "application/x.tilkal.epcis+json",
+      },
+    );
+  }
+
+  Future<String> postTunaShipping(TunaShipping tunaShipping) {
+    assert(
+      _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+      "Stakeholder ID and unit are required",
+    );
+
+    final shipping = TunaShippingEvent.shipping(
+      eventID: "urn:tilkal:platform:event:22184463313737015000",
+      eventTime: tunaShipping.dateOfLoading.toUtc(),
+      transporterId: tunaShipping.transporterName,
+      transporterVesselId: tunaShipping.transporterVesselName,
+      portOfLoadingId: tunaShipping.portOfLoading,
+      portOfDischargeId: tunaShipping.portOfDischarge,
+      containerIds: tunaShipping.containerNumbers,
+    );
+
+    final transporting = TunaShippingEvent.transporting(
+      eventID: "urn:tilkal:platform:event:22184463313737015000",
+      eventTime: tunaShipping.dateOfLoading.toUtc(),
+      transporterId: tunaShipping.transporterName,
+      transporterVesselId: tunaShipping.transporterVesselName,
+      portOfLoadingId: tunaShipping.portOfLoading,
+      portOfDischargeId: tunaShipping.portOfDischarge,
+      containerIds: tunaShipping.containerNumbers,
+    );
+
+    final receiving = TunaShippingEvent.receiving(
+      eventID: "urn:tilkal:platform:event:22184463313737015000",
+      eventTime: tunaShipping.dateOfDischarge.toUtc(),
+      transporterId: tunaShipping.transporterName,
+      transporterVesselId: tunaShipping.transporterVesselName,
+      portOfLoadingId: tunaShipping.portOfLoading,
+      portOfDischargeId: tunaShipping.portOfDischarge,
+      containerIds: tunaShipping.containerNumbers,
+    );
+
+    final billOfLadingAttachment = Attachment(
+      id: "LADING.${tunaShipping.billOfLadingNumber}",
+      name: "LADING.${tunaShipping.billOfLadingNumber}.pdf",
+      type: "application/pdf",
+    );
+
+    final bizTransaction = TunaShippingEvent.billOfLading(
+      billOfLadingId: tunaShipping.billOfLadingNumber,
+      eventTime: tunaShipping.dateOfDischarge.toUtc(),
+      transporterId: tunaShipping.transporterName,
+      containerIds: tunaShipping.containerNumbers,
+      attachments: [billOfLadingAttachment],
+    );
+
+    final tunaShippingEvent = [
+      shipping,
+      transporting,
+      receiving,
+      bizTransaction,
+    ];
+
+    return authenticatedRequest<String>(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      data: jsonEncode(tunaShippingEvent),
       queryParameters: {
         'channel': _channel,
         'type': "application/x.tilkal.epcis+json",

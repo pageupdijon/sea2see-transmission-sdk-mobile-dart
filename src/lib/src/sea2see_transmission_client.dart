@@ -143,6 +143,10 @@ base class Sea2seeTransmissionClient {
     return await _publishService.postPackingList(packingList);
   }
 
+  Future<String> postTunaShipping(TunaShipping tunaShipping) async {
+    return await _publishService.postTunaShipping(tunaShipping);
+  }
+
   Future<String> postFishing(List<Fishing> fishing) async {
     return await _publishService.postFishing(fishing);
   }
