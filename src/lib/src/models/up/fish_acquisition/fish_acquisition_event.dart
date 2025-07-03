@@ -18,7 +18,7 @@ class FishAcquisitionEvent extends Equatable {
   final List<QuantityList>? quantityList;
   final List<String>? epcList;
   final Map<String, String>? extensions;
-  final Map<String, String>? attributes;
+  final Map<String, dynamic>? attributes;
   final List<SourceItem>? sourceList;
   final List<DestinationItem>? destinationList;
 
@@ -100,10 +100,10 @@ class FishAcquisitionEvent extends Equatable {
     required String batchNumber,
     List<Attachment>? attachments,
   }) {
-    final attributes = <String, String>{
+    final attributes = <String, dynamic>{
       "urn:tilkal:platform:mda#certificateType": certificateType,
       if (attachments != null && attachments.isNotEmpty)
-        "urn:tilkal:platform:mda#attachment": attachments.map((a) => a.toJson()).toList().toString(),
+        "urn:tilkal:platform:mda#attachment": attachments.map((a) => a.toJson()).toList(),
     };
     return FishAcquisitionEvent(
       kind: "Biztransaction",

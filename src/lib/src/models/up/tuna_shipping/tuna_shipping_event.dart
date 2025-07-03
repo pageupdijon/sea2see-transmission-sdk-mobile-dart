@@ -64,7 +64,7 @@ class TunaShippingEvent extends Equatable {
       action: "OBSERVE",
       sourceList: [portOfLoadingId],
       destinationList: [portOfDischargeId],
-      epcList: containerIds,
+      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
     );
   }
 
@@ -90,7 +90,7 @@ class TunaShippingEvent extends Equatable {
       action: "OBSERVE",
       sourceList: [portOfLoadingId],
       destinationList: [portOfDischargeId],
-      epcList: containerIds,
+      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
     );
   }
 
@@ -116,7 +116,7 @@ class TunaShippingEvent extends Equatable {
       action: "OBSERVE",
       sourceList: [portOfLoadingId],
       destinationList: [portOfDischargeId],
-      epcList: containerIds,
+      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
     );
   }
 
@@ -136,14 +136,14 @@ class TunaShippingEvent extends Equatable {
 
     return TunaShippingEvent(
       kind: "Biztransaction",
-      id: billOfLadingId,
+      id: "urn:tilkal:platform:bol:LADING.$billOfLadingId",
       type: "BILL OF LADING",
       eventTime: eventTime,
       bizLocation: transporterId,
       disposition: "WAITING",
       sourceItemList: [SourceItem(source: transporterId)],
       destinationItemList: [DestinationItem(destination: "urn:tilkal:platform:id:sgln:loc:diversomare.diversomare")],
-      epcList: containerIds,
+      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
       attributes: attributes.isEmpty ? null : attributes,
     );
   }
