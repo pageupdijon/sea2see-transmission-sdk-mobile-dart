@@ -72,7 +72,7 @@ class PackingListEvent extends Equatable {
     required String containerNumber,
     required DateTime dateOfShipment,
     required String processedQuantity,
-    required String processedProductName,
+    required String processedProductGtin,
     required String rawFishBatchNumber,
   }) {
     return PackingListEvent(
@@ -88,7 +88,7 @@ class PackingListEvent extends Equatable {
       action: "ADD",
       childQuantityList: [
         {
-          "epcClass": "urn:tilkal:platform:id:lgtin:class:diversomare.$processedProductName.PTAAA07"
+          "epcClass": "urn:tilkal:platform:id:lgtin:class:diversomare.$processedProductGtin.PTAAA07"
         }
       ],
       parentID: "urn:tilkal:platform:id:sscc:obj:$containerNumber",

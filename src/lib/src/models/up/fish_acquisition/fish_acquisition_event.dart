@@ -110,7 +110,7 @@ class FishAcquisitionEvent extends Equatable {
       id: certificateId,
       type: "CERTIFICATE",
       eventTime: eventTime,
-      disposition: "None",
+      disposition: "WAITING",
       epcList: [batchNumber],
       attributes: attributes,
       bizStep: null,

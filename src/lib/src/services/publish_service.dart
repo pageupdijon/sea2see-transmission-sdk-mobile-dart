@@ -338,7 +338,7 @@ class PublishService {
 
     final masterData = CanningEvent.masterData(
       id:
-          "urn:tilkal:platform:idpat:sgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+          "urn:tilkal:platform:idpat:sgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       attributes: {
         "urn:tilkal:platform:mda#boxNetWeight(KG)":
             canning.processedProductWeight.toInt().toString(),
@@ -359,7 +359,7 @@ class PublishService {
     final outputQuantityList = [
       QuantityList(
         epcClass:
-            "urn:tilkal:platform:idpat:sgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+            "urn:tilkal:platform:idpat:sgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
         quantity: canning.processedProductWeight,
         uom: "KGM",
       ),
@@ -391,7 +391,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -413,7 +413,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -441,7 +441,7 @@ class PublishService {
       quantityList: [
         QuantityList(
           epcClass:
-              "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+              "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
         ),
       ],
       attributes: {
@@ -455,7 +455,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -481,7 +481,7 @@ class PublishService {
       quantityList: [
         QuantityList(
           epcClass:
-              "rn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+              "rn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
         ),
       ],
       attributes: {
@@ -520,7 +520,7 @@ class PublishService {
         ),
       ],
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
       attributes: {
         "urn:tilkal:platform:mda#attachment":
@@ -553,7 +553,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -575,7 +575,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -597,7 +597,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -619,7 +619,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -641,7 +641,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -664,7 +664,7 @@ class PublishService {
             ]
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -686,7 +686,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -708,7 +708,7 @@ class PublishService {
             ],
       },
       epcList: [
-        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.descriptionShort}.${canning.canFishBatchNumber}",
+        "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
     );
 
@@ -762,7 +762,7 @@ class PublishService {
           packingListNumber: packingList.packingListNumber,
           containerNumber: packingList.containerNumber,
           dateOfShipment: packingList.dateOfShipment.toUtc(),
-          processedProductName: canning.processedProduct!.descriptionShort,
+          processedProductGtin: canning.processedProduct!.gtin,
           processedQuantity: canning.processedQuantity.toInt().toString(),
           rawFishBatchNumber: canning.rawFishBatchNumber,
         ),
