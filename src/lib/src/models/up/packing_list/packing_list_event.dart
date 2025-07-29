@@ -47,7 +47,7 @@ class PackingListEvent extends Equatable {
     required String containerNumber,
   }) {
     return PackingListEvent(
-      kind: "BizTransaction",
+      kind: "Biztransaction",
       id: "urn:tilkal:platform:certif:PACKINGLIST.$packingListNumber",
       type: "CERTIFICATE",
       eventTime: dateOfShipment,
@@ -76,7 +76,7 @@ class PackingListEvent extends Equatable {
     required String rawFishBatchNumber,
   }) {
     return PackingListEvent(
-      kind: "EVENT",
+      kind: "Event",
       eventID: "urn:tilkal:platform:event:22184463313737015000",
       type: "AggregationEvent",
       eventTime: dateOfShipment,
