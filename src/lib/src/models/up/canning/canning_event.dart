@@ -137,6 +137,7 @@ class CanningEvent extends Equatable {
     if (id != null) json['id'] = id;
     if (attributes != null) json['attributes'] = attributes;
     if (locale != null) json['locale'] = locale;
+    if (type != null) json['type'] = type;
     if (eventID != null) json['eventID'] = eventID;
     if (eventType != null) json['eventType'] = eventType;
     if (eventTime != null) json['eventTime'] = eventTime!.toIso8601String();

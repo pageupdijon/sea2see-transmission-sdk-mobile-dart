@@ -418,7 +418,7 @@ class PublishService {
     );
 
     final purchaseOrder = CanningEvent.bizTransaction(
-      id: "urn:tilkal:platform:po:${canning.canningBillNumber}",
+      id: "urn:tilkal:platform:po:CANNING.${canning.canningBillNumber}",
       type: "PURCHASE ORDER",
       eventTime: canning.dateOfIssue.toUtc(),
       eventTimeZoneOffset: "+02:00",
@@ -448,8 +448,8 @@ class PublishService {
         "urn:tilkal:platform:mda#attachment":
             [
               Attachment(
-                id: "po:${canning.canningBillNumber}",
-                name: "po:${canning.canningBillNumber}.pdf",
+                id: "po:CANNING.${canning.canningBillNumber}",
+                name: "po:CANNING.${canning.canningBillNumber}.pdf",
                 type: "application/pdf",
               ).toJson(),
             ],
@@ -499,7 +499,7 @@ class PublishService {
     );
 
     final purchaseOrderConfirmation = CanningEvent.bizTransaction(
-      id: "urn:tilkal:platform:poc:${canning.canningBillNumber}",
+      id: "urn:tilkal:platform:poc:CANNING.${canning.canningBillNumber}",
       type: "PURCHASE ORDER CONFIRMATION",
       eventTime: canning.dateOfIssue.toUtc(),
       eventTimeZoneOffset: "+02:00",
@@ -526,8 +526,8 @@ class PublishService {
         "urn:tilkal:platform:mda#attachment":
             [
               Attachment(
-                id: "poc:${canning.canningBillNumber}",
-                name: "poc:${canning.canningBillNumber}.pdf",
+                id: "poc:CANNING.${canning.canningBillNumber}",
+                name: "poc:CANNING.${canning.canningBillNumber}.pdf",
                 type: "application/pdf",
               ).toJson(),
             ].toString(),
