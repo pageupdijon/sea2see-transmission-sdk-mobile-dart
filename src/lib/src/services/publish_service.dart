@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:sea2see_transmission/src/enums/enums.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 import 'package:sea2see_transmission/src/models/base/biz_transactions/biz_transaction.dart';
+import 'package:sea2see_transmission/src/models/base/child_quantity_list.dart';
 import 'package:sea2see_transmission/src/models/base/master_data.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
 import 'package:sea2see_transmission/src/models/up/distribution/distribution.dart';
@@ -11,6 +12,8 @@ import 'package:sea2see_transmission/src/common/shared.dart';
 import 'package:sea2see_transmission/src/common/extensions.dart';
 import 'package:sea2see_transmission/src/models/up/packing/packing.dart';
 import 'package:sea2see_transmission/src/models/up/packing/packing_event.dart';
+import 'package:sea2see_transmission/src/models/up/sale/sale.dart';
+import 'package:sea2see_transmission/src/models/up/sale/sale_event.dart';
 import 'package:sea2see_transmission/src/models/up/tuna_shipping/tuna_shipping.dart';
 import 'package:sea2see_transmission/src/models/up/tuna_shipping/tuna_shipping_event.dart';
 
@@ -374,21 +377,21 @@ class PublishService {
     );
 
     final veterinary1 = CanningEvent.bizTransaction(
-      id: "urn:tilkal:platform:certif:VETERINARY.${canning.veterinaryCertificate1}",
+      id:
+          "urn:tilkal:platform:certif:VETERINARY.${canning.veterinaryCertificate1}",
       type: "CERTIFICATE",
       eventTime: canning.dateOfIssue.toUtc(),
       eventTimeZoneOffset: "+02:00",
       disposition: "WAITING",
       attributes: {
         "certificateType": "VETERINARY",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "VETERINARY.${canning.veterinaryCertificate1}",
-                name: "VETERINARY.${canning.veterinaryCertificate1}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "VETERINARY.${canning.veterinaryCertificate1}",
+            name: "VETERINARY.${canning.veterinaryCertificate1}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -396,21 +399,21 @@ class PublishService {
     );
 
     final veterinary2 = CanningEvent.bizTransaction(
-      id: "urn:tilkal:platform:certif:VETERINARY.${canning.veterinaryCertificate2}",
+      id:
+          "urn:tilkal:platform:certif:VETERINARY.${canning.veterinaryCertificate2}",
       type: "CERTIFICATE",
       eventTime: canning.dateOfIssue.toUtc(),
       eventTimeZoneOffset: "+02:00",
       disposition: "WAITING",
       attributes: {
         "certificateType": "VETERINARY",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "VETERINARY.${canning.veterinaryCertificate2}",
-                name: "VETERINARY.${canning.veterinaryCertificate2}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "VETERINARY.${canning.veterinaryCertificate2}",
+            name: "VETERINARY.${canning.veterinaryCertificate2}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -445,14 +448,13 @@ class PublishService {
         ),
       ],
       attributes: {
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "po:CANNING.${canning.canningBillNumber}",
-                name: "po:CANNING.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "CANNING.${canning.canningBillNumber}",
+            name: "CANNING.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -487,14 +489,13 @@ class PublishService {
       attributes: {
         "urn:tilkal:platform:mda#bboxQuantity(PC)":
             canning.processedQuantity.toInt().toString(),
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "SALE.${canning.saleInvoice}",
-                name: "SALE.${canning.saleInvoice}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "SALE.${canning.saleInvoice}",
+            name: "SALE.${canning.saleInvoice}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
     );
 
@@ -523,14 +524,13 @@ class PublishService {
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
       ],
       attributes: {
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "poc:CANNING.${canning.canningBillNumber}",
-                name: "poc:CANNING.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ].toString(),
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "CANNING.${canning.canningBillNumber}",
+            name: "CANNING.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
     );
 
@@ -543,14 +543,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "VETERINARY",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "NONREUSABLEPACK.${canning.canningBillNumber}",
-                name: "NONREUSABLEPACK.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "NONREUSABLEPACK.${canning.canningBillNumber}",
+            name: "NONREUSABLEPACK.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -565,14 +564,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "ANALYSIS",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "ANALYSIS.${canning.canningBillNumber}",
-                name: "ANALYSIS.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "ANALYSIS.${canning.canningBillNumber}",
+            name: "ANALYSIS.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -587,14 +585,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "CONFBADGEPLUS",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "CONFBADGEPLUS.${canning.canningBillNumber}",
-                name: "CONFBADGEPLUS.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "CONFBADGEPLUS.${canning.canningBillNumber}",
+            name: "CONFBADGEPLUS.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -609,14 +606,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "CONFORMITY",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "CONFORMITY.${canning.canningBillNumber}",
-                name: "CONFORMITY.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "CONFORMITY.${canning.canningBillNumber}",
+            name: "CONFORMITY.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -631,14 +627,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "MICROBIAL",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "MICROBIAL.${canning.canningBillNumber}",
-                name: "MICROBIAL.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "MICROBIAL.${canning.canningBillNumber}",
+            name: "MICROBIAL.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -654,14 +649,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "FUMIGATIONFREE",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "FUMIGATIONFREE.${canning.canningBillNumber}",
-                name: "FUMIGATIONFREE.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ]
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "FUMIGATIONFREE.${canning.canningBillNumber}",
+            name: "FUMIGATIONFREE.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -676,14 +670,13 @@ class PublishService {
       disposition: "WAITING",
       attributes: {
         "urn:tilkal:platform:mda#certificateType": "HEAVYMETAL",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "HEAVYMETAL.${canning.canningBillNumber}",
-                name: "HEAVYMETAL.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "HEAVYMETAL.${canning.canningBillNumber}",
+            name: "HEAVYMETAL.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -691,21 +684,20 @@ class PublishService {
     );
 
     final certificate8 = CanningEvent.bizTransaction(
-      id: "urn:tilkal:platform:certif:NOMGO.${canning.canningBillNumber}",
+      id: "urn:tilkal:platform:certif:NOGMO.${canning.canningBillNumber}",
       type: "CERTIFICATE",
       eventTime: canning.dateOfIssue.toUtc(),
       eventTimeZoneOffset: "+02:00",
       disposition: "WAITING",
       attributes: {
-        "urn:tilkal:platform:mda#certificateType": "NOMGO",
-        "urn:tilkal:platform:mda#attachment":
-            [
-              Attachment(
-                id: "NOMGO.${canning.canningBillNumber}",
-                name: "NOMGO.${canning.canningBillNumber}.pdf",
-                type: "application/pdf",
-              ).toJson(),
-            ],
+        "urn:tilkal:platform:mda#certificateType": "NOGMO",
+        "urn:tilkal:platform:mda#attachment": [
+          Attachment(
+            id: "NOGMO.${canning.canningBillNumber}",
+            name: "NOGMO.${canning.canningBillNumber}.pdf",
+            type: "application/pdf",
+          ).toJson(),
+        ],
       },
       epcList: [
         "urn:tilkal:platform:id:lgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
@@ -1160,5 +1152,64 @@ class PublishService {
         'type': "application/x.tilkal.epcis+json",
       },
     );
+  }
+
+  Future<String> postSale(Sale sale) async {
+    assert(
+      _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+      "Stakeholder ID and unit are required",
+    );
+
+    List<String> results = [];
+
+    for (var packingList in sale.packingLists) {
+      List<ChildQuantityList> childQuantityList = [];
+      int totalQuantity = 0;
+
+      if (packingList.canningList != null) {
+        for (var canning in packingList.canningList!) {
+          childQuantityList.add(
+            ChildQuantityList(
+              epcClass:
+                  "urn:tilkal:platform:idpat:sgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
+            ),
+          );
+          totalQuantity += canning.processedQuantity.toInt();
+        }
+      }
+
+      final unpackingEvent = SaleEvent(
+        eventID:
+            "urn:tilkal:platform:event:${DateTime.now().millisecondsSinceEpoch}",
+        eventType: "AggregationEvent",
+        eventTime: sale.dateOfService.toUtc(),
+        eventTimeZoneOffset: "+02:00",
+        bizLocation: sale.client.rowId,
+        bizStep: "urn:epcglobal:cbv:bizstep:unpacking",
+        disposition: "urn:epcglobal:cbv:disp:active",
+        action: "DELETE",
+        childQuantityList: childQuantityList,
+        parentID:
+            "urn:tilkal:platform:id:sscc:obj:${packingList.containerNumber}",
+        extensions: const {"comments": "unpacking"},
+        attributes: {
+          "urn:tilkal:platform:mda#bboxQuantity(PC)": totalQuantity.toString(),
+        },
+      );
+
+      final result = await authenticatedRequest<String>(
+        _dio!,
+        _endpoint,
+        method: 'POST',
+        data: jsonEncode([unpackingEvent]),
+        queryParameters: {
+          'channel': _channel,
+          'type': "application/x.tilkal.epcis+json",
+        },
+      );
+
+      results.add(result);
+    }
+    return results.join('\n');
   }
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 import 'package:sea2see_transmission/sea2see_transmission.dart';
+import 'package:sea2see_transmission/src/models/up/sale/sale.dart';
 import 'package:sea2see_transmission/src/models/up/up.dart';
 
 void main() {
@@ -182,6 +183,72 @@ void main() {
     );
     final result = await client.postRetail(retail);
     log.info('retail result : $result');
+    expect(() async => result, isA<void>());
+  });
+
+  test('post sale is not null', () async {
+    final consignee = Consignee(
+      rowId: "urn:tilkal:platform:id:sgln:loc:diversomare.gorodskoysupermarket",
+      name: "Gorodskoy Supermarket",
+    );
+
+    final processedProduct = FinalProduct(
+      rowId: "diversomare.tunabits170g",
+      gtin: "tunabits170g",
+      category: "Canned Tuna",
+      descriptionShort: "Tuna Bits 170g",
+    );
+
+    final canning1 = Canning(
+      batchNumber: "CC-152-2022",
+      factory: Factory(rowId: "urn:tilkal:platform:id:sgln:loc:diversomare.asiservy", name: "Asiservy SA"),
+      processedProduct: processedProduct,
+      canFishBatchNumber: "PTAAA07",
+      processedQuantity: 720.0,
+      rawFishBatchNumber: "CC-152-2022",
+      processedProductWeight: 122.4,
+      dateOfIssue: DateTime.parse("2025-04-10T09:15:30.456789Z"),
+      expirationDate: DateTime.parse("2025-08-30T00:00:00.000Z"),
+      canningBillNumber: "001-003-000000066",
+      saleInvoice: "998088",
+      veterinaryCertificate1: "0000612",
+      veterinaryCertificate2: "0000179",
+    );
+
+    final canning2 = Canning(
+      factory: Factory(rowId: "urn:tilkal:platform:id:sgln:loc:diversomare.asiservy", name: "Asiservy SA"),
+      batchNumber: "CC-152-2022",
+      processedProduct: processedProduct,
+      canFishBatchNumber: "PTAAA08",
+      processedQuantity: 720.0,
+      rawFishBatchNumber: "CC-152-2022",
+      processedProductWeight: 122.4,
+      dateOfIssue: DateTime.parse("2025-04-10T09:15:30.456789Z"),
+      expirationDate: DateTime.parse("2025-08-30T00:00:00.000Z"),
+      canningBillNumber: "001-003-000000067",
+      saleInvoice: "998089",
+      veterinaryCertificate1: "0000613",
+      veterinaryCertificate2: "0000180",
+    );
+
+    final packingList = PackingList(
+      batchNumbers: ["PTAAA07", "PTAAA08"],
+      batchQuantities: [{"PTAAA07": "720.0"}, {"PTAAA08": "720.0"}],
+      packingListNumber: "4805",
+      containerNumber: "HLBU2515144",
+      dateOfShipment: DateTime.parse("2025-04-08T10:00:00.000Z"),
+      canningList: [canning1, canning2],
+    );
+
+    final sale = Sale(
+      client: consignee,
+      dateOfService: DateTime.parse("2025-04-10T09:15:30.456789Z"),
+      dateOfSale: DateTime.parse("2025-04-10T14:00:00.000Z"),
+      packingLists: [packingList],
+    );
+
+    final result = await client.postSale(sale);
+    log.info('sale result : $result');
     expect(() async => result, isA<void>());
   });
 }

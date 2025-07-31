@@ -1,4 +1,5 @@
 import 'package:sea2see_transmission/sea2see_transmission.dart';
+import 'package:sea2see_transmission/src/models/up/sale/sale.dart';
 import 'package:sea2see_transmission/src/services/publish_service.dart';
 import 'package:sea2see_transmission/src/services/retrieve_service.dart';
 import 'package:sea2see_transmission/src/services/authentication_service.dart';
@@ -177,5 +178,9 @@ base class Sea2seeTransmissionClient {
 
   Future<String> postRetail(Retail retail) async {
     return await _publishService.postRetail(retail);
+  }
+
+  Future<String> postSale(Sale sale) async {
+    return await _publishService.postSale(sale);
   }
 }

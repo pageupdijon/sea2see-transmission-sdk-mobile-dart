@@ -3,7 +3,7 @@ import 'package:sea2see_transmission/src/models/models.dart';
 class PackingList {
   final String packingListNumber;
   final List<String> batchNumbers;
-  final Map<String, String> batchQuantities;
+  final List<Map<String, String>> batchQuantities;
   final DateTime dateOfShipment;
   final String containerNumber;
   final List<Canning>? canningList;
@@ -20,8 +20,9 @@ class PackingList {
   PackingList.fromJson(Map<String, dynamic> json)
       : packingListNumber = json['packingListNumber'] as String,
         batchNumbers = List<String>.from(json['batchNumbers'] as List<dynamic>),
-        batchQuantities = Map<String, String>.from(
-            json['batchQuantities'] as Map<String, dynamic>),
+        batchQuantities = (json['batchQuantities'] as List<dynamic>)
+            .map((e) => Map<String, String>.from(e as Map))
+            .toList(),
         dateOfShipment = DateTime.parse(json['dateOfShipment'] as String),
         containerNumber = json['containerNumber'] as String,
         canningList = (json['canningList'] as List<dynamic>?)

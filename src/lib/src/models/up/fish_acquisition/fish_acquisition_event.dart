@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:sea2see_transmission/sea2see_transmission.dart';
-import 'package:sea2see_transmission/src/models/base/base.dart';
 
 class FishAcquisitionEvent extends Equatable {
   final String kind;
