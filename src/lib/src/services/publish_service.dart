@@ -1003,9 +1003,7 @@ class PublishService {
       eventTime: packaging.packagingDate.toUtc(),
       inputQuantityList:
           packaging.defaultBatchNumber.isNotEmpty
-              ? [
-                {"epcClass": packaging.defaultBatchNumber},
-              ]
+              ? {"epcClass": packaging.defaultBatchNumber}
               : null, // --> Num de lot SmartWater
       outputQuantityList: [quantityListOutputDto],
       extensions: Extensions(

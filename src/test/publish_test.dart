@@ -233,7 +233,7 @@ void main() {
 
     final packingList = PackingList(
       batchNumbers: ["PTAAA07", "PTAAA08"],
-      batchQuantities: [{"PTAAA07": "720.0"}, {"PTAAA08": "720.0"}],
+      batchQuantities: {"PTAAA07": "720.0", "PTAAA08": "720.0"},
       packingListNumber: "4805",
       containerNumber: "HLBU2515144",
       dateOfShipment: DateTime.parse("2025-04-08T10:00:00.000Z"),

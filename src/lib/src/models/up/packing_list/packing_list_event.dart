@@ -13,7 +13,7 @@ class PackingListEvent extends Equatable {
   final String? bizStep;
   final String? disposition;
   final String? action;
-  final List<Map<String, String>>? childQuantityList;
+  final Map<String, String>? childQuantityList;
   final List<String>? epcList;
   final Map<String, dynamic>? extensions;
   final Map<String, dynamic>? attributes;
@@ -36,7 +36,7 @@ class PackingListEvent extends Equatable {
     this.epcList,
     this.extensions,
     this.attributes,
-    this.parentID
+    this.parentID,
   });
 
   factory PackingListEvent.certificate({
@@ -86,18 +86,15 @@ class PackingListEvent extends Equatable {
       bizStep: "urn:epcglobal:cbv:bizstep:packing",
       disposition: "urn:epcglobal:cbv:disp:active",
       action: "ADD",
-      childQuantityList: [
-        {
-          "epcClass": "urn:tilkal:platform:id:lgtin:class:diversomare.$processedProductGtin.PTAAA07"
-        }
-      ],
-      parentID: "urn:tilkal:platform:id:sscc:obj:$containerNumber",
-      extensions: const {
-        "comments": "packing"
+      childQuantityList: {
+        "epcClass":
+            "urn:tilkal:platform:id:lgtin:class:diversomare.$processedProductGtin.PTAAA07",
       },
+      parentID: "urn:tilkal:platform:id:sscc:obj:$containerNumber",
+      extensions: const {"comments": "packing"},
       attributes: {
         "urn:tilkal:platform:mda#bboxQuantity(PC)": processedQuantity,
-      }
+      },
     );
   }
 
@@ -115,7 +112,9 @@ class PackingListEvent extends Equatable {
     if (bizStep != null) json['bizStep'] = bizStep;
     if (disposition != null) json['disposition'] = disposition;
     if (action != null) json['action'] = action;
-    if (childQuantityList != null) json['childQuantityList'] = childQuantityList;
+    if (childQuantityList != null) {
+      json['childQuantityList'] = childQuantityList;
+    }
     if (epcList != null) json['epcList'] = epcList;
     if (extensions != null) json['extensions'] = extensions;
     if (attributes != null) json['attributes'] = attributes;
@@ -142,6 +141,6 @@ class PackingListEvent extends Equatable {
     epcList,
     extensions,
     attributes,
-    parentID
+    parentID,
   ];
 }

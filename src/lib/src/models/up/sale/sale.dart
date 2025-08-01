@@ -5,7 +5,7 @@ class Sale{
   final DateTime dateOfService;
   final DateTime dateOfSale;
   final List<PackingList> packingLists;
-  final List<Map<String, List<String>>>? containersContent;
+  final Map<String, List<String>>? containersContent;
 
   const Sale({
     required this.client,
@@ -22,14 +22,12 @@ class Sale{
         packingLists = (json['packingLists'] as List<dynamic>)
             .map((e) => PackingList.fromJson(e as Map<String, dynamic>))
             .toList(),
-        containersContent = (json['containersContent'] as List<dynamic>?)
-            ?.map((item) => (item as Map<String, dynamic>).map(
-                  (key, value) => MapEntry(
-                    key,
-                    (value as List<dynamic>).cast<String>(),
-                  ),
-                ))
-            .toList();
+        containersContent = (json['containersContent'] as Map<String, dynamic>?)?.map(
+          (key, value) => MapEntry(
+            key,
+            (value as List<dynamic>).cast<String>(),
+          ),
+        );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'client': client.toJson(),
@@ -37,13 +35,6 @@ class Sale{
     'dateOfSale': dateOfSale.toIso8601String(),
     'packingLists': packingLists.map((e) => e.toJson()).toList(),
     if (containersContent != null)
-      'containersContent': containersContent!
-          .map((container) => container.map(
-                (key, value) => MapEntry(
-                  key,
-                  value.map((e) => e.toString()).toList(),
-                ),
-              ))
-          .toList(),
+      'containersContent': containersContent,
   };
 }

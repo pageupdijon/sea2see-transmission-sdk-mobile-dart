@@ -6,7 +6,7 @@ class PackagingEvent extends Equatable {
   final String eventType;
   final DateTime? eventTime;
   final String? eventTimeZoneOffset;
-  final List<Map<String, String>>? inputQuantityList;
+  final Map<String, String>? inputQuantityList;
   final List<QuantityList>? outputQuantityList;
   final String bizStep;
   final String bizLocation;
@@ -41,9 +41,9 @@ class PackagingEvent extends Equatable {
       : eventTime = json['eventTime'] == null
             ? null
             : DateTime.parse(json['eventTime'] as String),
-        inputQuantityList = (json['inputQuantityList'] as List<dynamic>?)
-            ?.map((e) => Map<String, String>.from(e as Map))
-            .toList(),
+        inputQuantityList = json['inputQuantityList'] == null
+            ? null
+            : Map<String, String>.from(json['inputQuantityList'] as Map),
         outputQuantityList = (json['outputQuantityList'] as List<dynamic>?)
             ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
             .toList(),
