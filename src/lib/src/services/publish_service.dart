@@ -341,7 +341,7 @@ class PublishService {
 
     final masterData = CanningEvent.masterData(
       id:
-          "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+          "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       attributes: {
         "urn:tilkal:platform:mda#boxNetWeight(KG)":
             canning.processedProductWeight.toInt().toString(),
@@ -362,7 +362,7 @@ class PublishService {
     final outputQuantityList = [
       QuantityList(
         epcClass:
-            "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+            "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
         quantity: canning.processedProductWeight,
         uom: "KGM",
       ),
@@ -394,7 +394,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -416,7 +416,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -444,7 +444,7 @@ class PublishService {
       quantityList: [
         QuantityList(
           epcClass:
-              "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+              "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
         ),
       ],
       attributes: {
@@ -457,7 +457,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -483,7 +483,7 @@ class PublishService {
       quantityList: [
         QuantityList(
           epcClass:
-              "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+              "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
         ),
       ],
       attributes: {
@@ -521,7 +521,7 @@ class PublishService {
         ),
       ],
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
       attributes: {
         "urn:tilkal:platform:mda#attachment": [
@@ -552,7 +552,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -573,7 +573,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -594,7 +594,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -615,7 +615,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -636,7 +636,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -658,7 +658,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -679,7 +679,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
@@ -700,7 +700,7 @@ class PublishService {
         ],
       },
       epcList: [
-        "${canning.processedProduct!.gtin.replaceAll('*', '')}${canning.canFishBatchNumber}",
+        "${canning.processedProduct!.rowId.replaceAll('*', '')}${canning.canFishBatchNumber}",
       ],
     );
 
