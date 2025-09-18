@@ -14,6 +14,7 @@ class PackingListEvent extends Equatable {
   final String? disposition;
   final String? action;
   final Map<String, String>? childQuantityList;
+  final List<String>? childEPCs;
   final List<String>? epcList;
   final Map<String, dynamic>? extensions;
   final Map<String, dynamic>? attributes;
@@ -33,6 +34,7 @@ class PackingListEvent extends Equatable {
     this.disposition,
     this.action,
     this.childQuantityList,
+    this.childEPCs,
     this.epcList,
     this.extensions,
     this.attributes,
@@ -45,6 +47,7 @@ class PackingListEvent extends Equatable {
     // required List<String> batchNumbers,
     // required Map<String, String> batchQuantities,
     required String containerNumber,
+    required String processedProductRowId 
   }) {
     return PackingListEvent(
       kind: "Biztransaction",
@@ -63,7 +66,7 @@ class PackingListEvent extends Equatable {
           },
         ],
       },
-      epcList: ["urn:tilkal:platform:id:sscc:obj:$containerNumber"],
+      epcList: ["urn:epc:id:sscc:${processedProductRowId.split(':').last.split('.').first}.$containerNumber"],
     );
   }
 
@@ -72,29 +75,23 @@ class PackingListEvent extends Equatable {
     required String containerNumber,
     required DateTime dateOfShipment,
     required String processedQuantity,
-    required String processedProductGtin,
+    required String processedProductRowId,
     required String rawFishBatchNumber,
+    required String canFishBatchNumber
   }) {
     return PackingListEvent(
       kind: "Event",
-      eventID: "urn:tilkal:platform:event:22184463313737015000",
-      type: "AggregationEvent",
+      eventType: "AggregationEvent",
       eventTime: dateOfShipment,
       eventTimeZoneOffset: "+02:00",
-      bizLocation: "urn:tilkal:platform:id:sgln:loc:diversomare.asiservy",
-      readPoint: null,
-      bizStep: "urn:epcglobal:cbv:bizstep:packing",
-      disposition: "urn:epcglobal:cbv:disp:active",
+      parentID:
+          "urn:epc:id:sscc:${processedProductRowId.split(':').last.split('.').first}.$containerNumber",
+      childEPCs: [
+        "urn:epc:class:lgtin:${processedProductRowId.split(':').last.split('.').take(2).join('.')}.${canFishBatchNumber}"
+      ],
       action: "ADD",
-      childQuantityList: {
-        "epcClass":
-            "urn:tilkal:platform:id:lgtin:class:diversomare.$processedProductGtin.PTAAA07",
-      },
-      parentID: "urn:tilkal:platform:id:sscc:obj:$containerNumber",
-      extensions: const {"comments": "packing"},
-      attributes: {
-        "urn:tilkal:platform:mda#bboxQuantity(PC)": processedQuantity,
-      },
+      bizStep: "urn:epcglobal:cbv:bizstep:packing",
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:diversomare.asiservy",
     );
   }
 
@@ -119,6 +116,7 @@ class PackingListEvent extends Equatable {
     if (extensions != null) json['extensions'] = extensions;
     if (attributes != null) json['attributes'] = attributes;
     if (parentID != null) json['parentID'] = parentID;
+    if (childEPCs != null) json['childEPCs'] = childEPCs;
 
     return json;
   }

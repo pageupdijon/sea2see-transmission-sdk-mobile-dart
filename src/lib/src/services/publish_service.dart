@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:sea2see_transmission/src/enums/enums.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 import 'package:sea2see_transmission/src/models/base/biz_transactions/biz_transaction.dart';
+import 'package:sea2see_transmission/src/models/base/child_epcs.dart';
 import 'package:sea2see_transmission/src/models/base/child_quantity_list.dart';
 import 'package:sea2see_transmission/src/models/base/master_data.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
@@ -369,7 +370,6 @@ class PublishService {
     ];
 
     final transformationEvent = CanningEvent.transformation(
-      eventID: "urn:tilkal:platform:event:22184463313737015000",
       eventTime: canning.dateOfIssue,
       bizLocation: "urn:tilkal:platform:id:sgln:loc:diversomare.asiservy",
       inputQuantityList: inputQuantityList,
@@ -744,6 +744,7 @@ class PublishService {
       dateOfShipment: packingList.dateOfShipment.toUtc(),
       packingListNumber: packingList.packingListNumber,
       containerNumber: packingList.containerNumber,
+      processedProductRowId: packingList.canningList!.first.processedProduct!.rowId,
     );
 
     final packingEvent = [certificate];
@@ -754,9 +755,10 @@ class PublishService {
           packingListNumber: packingList.packingListNumber,
           containerNumber: packingList.containerNumber,
           dateOfShipment: packingList.dateOfShipment.toUtc(),
-          processedProductGtin: canning.processedProduct!.gtin,
+          processedProductRowId: canning.processedProduct!.rowId,
           processedQuantity: canning.processedQuantity.toInt().toString(),
           rawFishBatchNumber: canning.rawFishBatchNumber,
+          canFishBatchNumber: canning.canFishBatchNumber,
         ),
       );
     }
@@ -787,6 +789,7 @@ class PublishService {
       portOfLoadingId: tunaShipping.portOfLoading,
       portOfDischargeId: tunaShipping.portOfDischarge,
       containerIds: tunaShipping.containerNumbers,
+      processedProductRowId: tunaShipping.processedProductRowId
     );
 
     final transporting = TunaShippingEvent.transporting(
@@ -797,6 +800,7 @@ class PublishService {
       portOfLoadingId: tunaShipping.portOfLoading,
       portOfDischargeId: tunaShipping.portOfDischarge,
       containerIds: tunaShipping.containerNumbers,
+      processedProductRowId: tunaShipping.processedProductRowId
     );
 
     final receiving = TunaShippingEvent.receiving(
@@ -807,6 +811,7 @@ class PublishService {
       portOfLoadingId: tunaShipping.portOfLoading,
       portOfDischargeId: tunaShipping.portOfDischarge,
       containerIds: tunaShipping.containerNumbers,
+      processedProductRowId: tunaShipping.processedProductRowId
     );
 
     final billOfLadingAttachment = Attachment(
@@ -821,6 +826,7 @@ class PublishService {
       transporterId: tunaShipping.transporterName,
       containerIds: tunaShipping.containerNumbers,
       attachments: [billOfLadingAttachment],
+      processedProductRowId: tunaShipping.processedProductRowId
     );
 
     final tunaShippingEvent = [
@@ -1161,15 +1167,15 @@ class PublishService {
     List<String> results = [];
 
     for (var packingList in sale.packingLists) {
-      List<ChildQuantityList> childQuantityList = [];
+      List<ChildEPCs> childEPCs = [];
       int totalQuantity = 0;
 
       if (packingList.canningList != null) {
         for (var canning in packingList.canningList!) {
-          childQuantityList.add(
-            ChildQuantityList(
+          childEPCs.add(
+            ChildEPCs(
               epcClass:
-                  "urn:tilkal:platform:idpat:sgtin:class:diversomare.${canning.processedProduct!.gtin}.${canning.canFishBatchNumber}",
+                  "urn:epc:class:lgtin:${(canning.processedProduct!.rowId.split(".").take(2).toList().join(".")).split(":").last}.${canning.canFishBatchNumber}",
             ),
           );
           totalQuantity += canning.processedQuantity.toInt();
@@ -1177,8 +1183,6 @@ class PublishService {
       }
 
       final unpackingEvent = SaleEvent(
-        eventID:
-            "urn:tilkal:platform:event:${DateTime.now().millisecondsSinceEpoch}",
         eventType: "AggregationEvent",
         eventTime: sale.dateOfService.toUtc(),
         eventTimeZoneOffset: "+02:00",
@@ -1186,9 +1190,9 @@ class PublishService {
         bizStep: "urn:epcglobal:cbv:bizstep:unpacking",
         disposition: "urn:epcglobal:cbv:disp:active",
         action: "DELETE",
-        childQuantityList: childQuantityList,
+        childEPCs: childEPCs,
         parentID:
-            "urn:tilkal:platform:id:sscc:obj:${packingList.containerNumber}",
+            "urn:epc:id:sscc:${packingList.canningList!.first.processedProduct!.rowId.split(".").first.split(":").last}:${packingList.containerNumber}",
         extensions: const {"comments": "unpacking"},
         attributes: {
           "urn:tilkal:platform:mda#bboxQuantity(PC)": totalQuantity.toString(),

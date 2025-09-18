@@ -69,7 +69,6 @@ class CanningEvent extends Equatable {
   }
 
   factory CanningEvent.transformation({
-    required String eventID,
     required DateTime eventTime,
     required String bizLocation,
     required List<QuantityList> inputQuantityList,
@@ -84,7 +83,6 @@ class CanningEvent extends Equatable {
   }) {
     return CanningEvent(
       kind: "Event",
-      eventID: eventID,
       eventType: eventType,
       eventTime: eventTime,
       eventTimeZoneOffset: eventTimeZoneOffset,

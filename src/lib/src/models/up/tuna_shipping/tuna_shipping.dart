@@ -9,6 +9,7 @@ class TunaShipping {
   final DateTime dateOfDischarge;
   final String consigneeName;
   final List<String> containerNumbers;
+  final String processedProductRowId;
 
   const TunaShipping({
     required this.packingListNumber,
@@ -21,6 +22,7 @@ class TunaShipping {
     required this.dateOfDischarge,
     required this.consigneeName,
     required this.containerNumbers,
+    required this.processedProductRowId,
   });
 
   TunaShipping.fromJson(Map<String, dynamic> json)
@@ -33,7 +35,8 @@ class TunaShipping {
         portOfDischarge = json['portOfDischarge'] as String,
         dateOfDischarge = DateTime.parse(json['dateOfDischarge'] as String),
         consigneeName = json['consigneeName'] as String,
-        containerNumbers = List<String>.from(json['containerNumbers'] as List<dynamic>);
+        containerNumbers = List<String>.from(json['containerNumbers'] as List<dynamic>),
+        processedProductRowId = json['processedProductRowId'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'packingListNumber': packingListNumber,
@@ -46,5 +49,6 @@ class TunaShipping {
     'dateOfDischarge': dateOfDischarge.toIso8601String(),
     'consigneeName': consigneeName,
     'containerNumbers': containerNumbers,
+    'processedProductRowId': processedProductRowId,
   };
 }

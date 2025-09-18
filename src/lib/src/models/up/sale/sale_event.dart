@@ -1,9 +1,10 @@
 import 'package:equatable/equatable.dart';
+import 'package:sea2see_transmission/src/models/base/child_epcs.dart';
 import 'package:sea2see_transmission/src/models/base/child_quantity_list.dart';
 
 class SaleEvent extends Equatable {
   final String kind;
-  final String eventID;
+  final String? eventID;
   final String eventType;
   final DateTime eventTime;
   final String eventTimeZoneOffset;
@@ -11,14 +12,14 @@ class SaleEvent extends Equatable {
   final String bizStep;
   final String disposition;
   final String action;
-  final List<ChildQuantityList> childQuantityList;
+  final List<ChildEPCs> childEPCs;
   final String? parentID;
   final Map<String, dynamic>? extensions;
   final Map<String, dynamic>? attributes;
 
   const SaleEvent({
     this.kind = 'Event',
-    required this.eventID,
+    this.eventID,
     required this.eventType,
     required this.eventTime,
     required this.eventTimeZoneOffset,
@@ -26,7 +27,7 @@ class SaleEvent extends Equatable {
     required this.bizStep,
     required this.disposition,
     required this.action,
-    required this.childQuantityList,
+    required this.childEPCs,
     this.parentID,
     this.extensions,
     this.attributes,
@@ -34,7 +35,7 @@ class SaleEvent extends Equatable {
 
   SaleEvent.fromJson(Map<String, dynamic> json)
       : kind = json['kind'] as String? ?? 'Event',
-        eventID = json['eventID'] as String,
+        eventID = json['eventID'] == null ? null : json['eventID'] as String,
         eventType = json['eventType'] as String? ?? 'ObjectEvent',
         eventTime = DateTime.parse(json['eventTime'] as String),
         eventTimeZoneOffset = json['eventTimeZoneOffset'] as String? ?? "+02:00",
@@ -42,8 +43,8 @@ class SaleEvent extends Equatable {
         bizStep = json['bizStep'] as String? ?? 'urn:epcglobal:cbv:bizstep:selling',
         disposition = json['disposition'] as String? ?? 'urn:epcglobal:cbv:disp:sold',
         action = json['action'] as String? ?? 'OBSERVE',
-        childQuantityList = (json['childQuantityList'] as List<dynamic>)
-            .map((e) => ChildQuantityList.fromJson(e as Map<String, dynamic>))
+        childEPCs = (json['childEPCs'] as List<dynamic>)
+            .map((e) => ChildEPCs.fromJson(e))
             .toList(),
         parentID = json['parentID'] as String?,
         extensions = json['extensions'] == null
@@ -55,7 +56,7 @@ class SaleEvent extends Equatable {
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'kind': kind,
-    'eventID': eventID,
+    if(eventID != null) 'eventID': eventID,
     'eventType': eventType,
     'eventTime': eventTime.toIso8601String(),
     'eventTimeZoneOffset': eventTimeZoneOffset,
@@ -63,7 +64,7 @@ class SaleEvent extends Equatable {
     'bizStep': bizStep,
     'disposition': disposition,
     'action': action,
-    'childQuantityList': childQuantityList.map((e) => e.toJson()).toList(),
+    'childEPCs': childEPCs.map((e) => e.toJson()).toList(),
     if (parentID != null) 'parentID': parentID,
     if (extensions != null) 'extensions': extensions,
     if (attributes != null) 'attributes': attributes,
@@ -79,7 +80,7 @@ class SaleEvent extends Equatable {
     String? bizStep,
     String? disposition,
     String? action,
-    List<ChildQuantityList>? childQuantityList,
+    List<ChildEPCs>? childEPCs,
     String? parentID,
     Map<String, dynamic>? extensions,
     Map<String, dynamic>? attributes,
@@ -94,7 +95,7 @@ class SaleEvent extends Equatable {
       bizStep: bizStep ?? this.bizStep,
       disposition: disposition ?? this.disposition,
       action: action ?? this.action,
-      childQuantityList: childQuantityList ?? this.childQuantityList,
+      childEPCs: childEPCs ?? this.childEPCs,
       parentID: parentID ?? this.parentID,
       extensions: extensions ?? this.extensions,
       attributes: attributes ?? this.attributes,
@@ -112,7 +113,7 @@ class SaleEvent extends Equatable {
     bizStep,
     disposition,
     action,
-    childQuantityList,
+    childEPCs,
     parentID,
     extensions,
     attributes,

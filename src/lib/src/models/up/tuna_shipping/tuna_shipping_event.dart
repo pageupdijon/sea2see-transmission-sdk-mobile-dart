@@ -51,6 +51,7 @@ class TunaShippingEvent extends Equatable {
     required String portOfLoadingId,
     required String portOfDischargeId,
     required List<String> containerIds,
+    required String processedProductRowId
   }) {
     return TunaShippingEvent(
       kind: "Event",
@@ -64,7 +65,7 @@ class TunaShippingEvent extends Equatable {
       action: "OBSERVE",
       sourceList: [portOfLoadingId],
       destinationList: [portOfDischargeId],
-      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
+      epcList: containerIds.map((e) => "urn:epc:id:sscc:${processedProductRowId.split(".").first.split(":").last}.$e").toList(),
     );
   }
 
@@ -77,6 +78,7 @@ class TunaShippingEvent extends Equatable {
     required String portOfLoadingId,
     required String portOfDischargeId,
     required List<String> containerIds,
+    required String processedProductRowId
   }) {
     return TunaShippingEvent(
       kind: "Event",
@@ -90,7 +92,7 @@ class TunaShippingEvent extends Equatable {
       action: "OBSERVE",
       sourceList: [portOfLoadingId],
       destinationList: [portOfDischargeId],
-      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
+      epcList: containerIds.map((e) => "urn:epc:id:sscc:${processedProductRowId.split(".").first.split(":").last}.$e").toList(),
     );
   }
 
@@ -103,6 +105,7 @@ class TunaShippingEvent extends Equatable {
     required String portOfLoadingId,
     required String portOfDischargeId,
     required List<String> containerIds,
+    required String processedProductRowId
   }) {
     return TunaShippingEvent(
       kind: "Event",
@@ -116,7 +119,7 @@ class TunaShippingEvent extends Equatable {
       action: "OBSERVE",
       sourceList: [portOfLoadingId],
       destinationList: [portOfDischargeId],
-      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
+      epcList: containerIds.map((e) => "urn:epc:id:sscc:${processedProductRowId.split(".").first.split(":").last}.$e").toList(),
     );
   }
 
@@ -127,6 +130,7 @@ class TunaShippingEvent extends Equatable {
     required String transporterId,
     required List<String> containerIds,
     List<Attachment>? attachments,
+    required String processedProductRowId
   }) {
     final attributes = <String, dynamic>{};
     if (attachments != null && attachments.isNotEmpty) {
@@ -143,7 +147,7 @@ class TunaShippingEvent extends Equatable {
       disposition: "WAITING",
       sourceItemList: [SourceItem(source: transporterId)],
       destinationItemList: [DestinationItem(destination: "urn:tilkal:platform:id:sgln:loc:diversomare.diversomare")],
-      epcList: containerIds.map((e) => "urn:tilkal:platform:id:sscc:obj:$e").toList(),
+      epcList: containerIds.map((e) => "urn:epc:id:sscc:${processedProductRowId.split(".").first.split(":").last}.$e").toList(),
       attributes: attributes.isEmpty ? null : attributes,
     );
   }
