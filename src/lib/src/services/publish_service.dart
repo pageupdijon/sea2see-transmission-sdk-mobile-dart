@@ -866,7 +866,7 @@ class PublishService {
                   properties: {
                     "fishingMethod": e.fishingMethod,
                     "typeOfBait": e.typeOfBait,
-                    "species": e.species,
+                    "species": "Octopus vulgaris",
                     "speciesPart": e.speciesPart,
                     "tripId": e.tripId,
                   },
@@ -914,6 +914,10 @@ class PublishService {
       eventTime: auctionEventTime,
       quantityList: auction.quantityList,
       location: auction.location,
+      bizTransactionList: [BizTransactionList(
+        bizTransaction: auction.id,
+        type: "urn:tilkal:platform:btt:Auction"
+      )],
       extensions: const Extensions(
         comments: [
           "auction", //Trade
