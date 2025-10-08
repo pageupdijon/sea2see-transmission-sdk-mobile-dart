@@ -180,6 +180,9 @@ void main() {
       batchNumber: '',
       receptionDate: DateTime.now(),
       locationId: "",
+      idDistributor: "",
+      idTradingPartner: "",
+      vehicleId: "",
     );
     final result = await client.postRetail(retail);
     log.info('retail result : $result');

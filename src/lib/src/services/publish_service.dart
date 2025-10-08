@@ -1110,12 +1110,12 @@ class PublishService {
       quantityList: [quantityListDto],
       action: "OBSERVE",
       bizStep: "urn:epcglobal:cbv:bizstep:receiving",
-      bizLocation: "urn:tilkal:platform:id:sgln:loc:${retail.locationId}",
-      extensions: const Extensions(comments: ["distribution"]),
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:seaentia.${retail.idTradingPartner}",
+      extensions: const Extensions(comments: ["restaurant"]),
     );
     final bizTransaction = BizTransaction.fromBizType(
       bizType: BizTransactionType.trade,
-      locationId: retail.locationId,
+      locationId: "seaentia.${retail.idTradingPartner}",
       eventTime: retail.receptionDate.toUtc(),
       quantityList: [quantityListDto],
       id:
