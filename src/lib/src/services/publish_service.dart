@@ -1110,12 +1110,12 @@ class PublishService {
       quantityList: [quantityListDto],
       action: "OBSERVE",
       bizStep: "urn:epcglobal:cbv:bizstep:receiving",
-      bizLocation: "urn:tilkal:platform:id:sgln:loc:seaentia.${retail.idTradingPartner}",
-      extensions: const Extensions(comments: ["restaurant"]),
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:${retail.locationId}",
+      extensions: const Extensions(comments: ["distribution"]),
     );
     final bizTransaction = BizTransaction.fromBizType(
       bizType: BizTransactionType.trade,
-      locationId: "seaentia.${retail.idTradingPartner}",
+      locationId: retail.locationId,
       eventTime: retail.receptionDate.toUtc(),
       quantityList: [quantityListDto],
       id:
@@ -1132,6 +1132,54 @@ class PublishService {
     List<Object> retailEvents = List.empty(growable: true);
     for (var retail in retails) {
       retailEvents.addAll(_toRetailEvent(retail));
+    }
+    return await authenticatedRequest<String>(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      data: jsonEncode(retailEvents),
+      queryParameters: {
+        'channel': _channel,
+        'type': "application/x.tilkal.epcis+json",
+      },
+    );
+  }
+
+  List<Object> _toMeagreRetailEvent(Retail retail) {
+    final currentTimestamp = DateTime.now().millisecondsSinceEpoch;
+    final QuantityList quantityListDto = QuantityList(
+      epcClass: retail.batchNumber,
+    );
+    final receivingStep = ReceivingEvent(
+      eventTime: retail.receptionDate.toUtc(),
+      quantityList: [QuantityList(
+      epcClass: retail.batchNumber,
+      quantity: retail.quantity
+    )],
+      action: "OBSERVE",
+      bizStep: "urn:epcglobal:cbv:bizstep:receiving",
+      bizLocation: "urn:tilkal:platform:id:sgln:loc:seaentia.${retail.idTradingPartner}",
+      extensions: const Extensions(comments: ["restaurant"]),
+    );
+    final bizTransaction = BizTransaction.fromBizType(
+      bizType: BizTransactionType.trade,
+      locationId: "seaentia.${retail.idTradingPartner}",
+      eventTime: retail.receptionDate.toUtc(),
+      quantityList: [quantityListDto],
+      id:
+          'urn:tilkal:platformTrade:$_stakeHolderUnit.000003000000033-$currentTimestamp',
+    );
+    return [receivingStep, bizTransaction];
+  }
+
+  Future<String> postMeagreRetails(List<Retail> retails) async {
+    assert(
+      _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+      "Stakeholder ID and unit are required",
+    );
+    List<Object> retailEvents = List.empty(growable: true);
+    for (var retail in retails) {
+      retailEvents.addAll(_toMeagreRetailEvent(retail));
     }
     return await authenticatedRequest<String>(
       _dio!,
