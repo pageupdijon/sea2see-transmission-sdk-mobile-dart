@@ -964,6 +964,34 @@ class PublishService {
     return [receiving, shipping];
   }
 
+  List<Object> _toSeaBreamDistributionEvents(Distribution distribution) {
+    final QuantityList quantityList = QuantityList(
+      quantity: distribution.weightPackage,
+      epcClass: distribution.batchNumber,
+    );
+    final receiving = ReceivingEvent.fromStakeholderId(
+      eventTime: distribution.receptionDate?.toUtc(),
+      quantityList: [quantityList],
+      location: distribution.locationId,
+      extensions: Extensions(
+        comments: const ["shipping"],
+        properties: {
+          "vehicleId": distribution.vehicleId,
+          "certifiedBy": distribution.certifiedBy,
+          "idDistributor": distribution.idDistributor,
+          "idTradingPartner": distribution.idTradingPartner,
+        },
+      ),
+    );
+
+    final shipping = ShippingEvent.fromStakeholderId(
+      eventTime: distribution.transactionDate?.toUtc(),
+      quantityList: [quantityList],
+      location: distribution.locationId,
+    );
+    return [receiving, shipping];
+  }
+
   Future<String> postDistribution(Distribution distribution) async {
     assert(
       _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
@@ -989,6 +1017,27 @@ class PublishService {
     List<Object> distributionEvents = List.empty(growable: true);
     for (var distribution in distributions) {
       distributionEvents.addAll(_toDistributionEvents(distribution));
+    }
+    return await authenticatedRequest<String>(
+      _dio!,
+      _endpoint,
+      method: 'POST',
+      data: jsonEncode(distributionEvents),
+      queryParameters: {
+        'channel': _channel,
+        'type': "application/x.tilkal.epcis+json",
+      },
+    );
+  }
+
+  Future<String> postSeaBreamDistributions(List<Distribution> distributions) async {
+    assert(
+      _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
+      "Stakeholder ID and unit are required",
+    );
+    List<Object> distributionEvents = List.empty(growable: true);
+    for (var distribution in distributions) {
+      distributionEvents.addAll(_toSeaBreamDistributionEvents(distribution));
     }
     return await authenticatedRequest<String>(
       _dio!,
