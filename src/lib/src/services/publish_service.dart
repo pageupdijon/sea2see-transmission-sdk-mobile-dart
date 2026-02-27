@@ -166,16 +166,16 @@ class PublishService {
       );
     }
 
-    final epcCommissioningStep = PackingEvent(
-      eventTime: epcCommissioningTime,
-      bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
-      epcList: packing.epcList,
-    );
-    final ssccCommissioningStep = PackingEvent(
-      eventTime: ssccCommissioningTime,
-      bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
-      epcList: [packing.sscc],
-    );
+    // final epcCommissioningStep = PackingEvent(
+    //   eventTime: epcCommissioningTime,
+    //   bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
+    //   epcList: packing.epcList,
+    // );
+    // final ssccCommissioningStep = PackingEvent(
+    //   eventTime: ssccCommissioningTime,
+    //   bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
+    //   epcList: [packing.sscc],
+    // );
     final packingStep = PackingEvent(
       eventTime: packingTime,
       eventType: "AggregationEvent",
@@ -199,8 +199,8 @@ class PublishService {
       packing.location,
     );
     final json = jsonEncode([
-      epcCommissioningStep,
-      ssccCommissioningStep,
+      // epcCommissioningStep,
+      // ssccCommissioningStep,
       packingStep,
       shippingStepSscc,
       receivingStep,
@@ -744,7 +744,8 @@ class PublishService {
       dateOfShipment: packingList.dateOfShipment.toUtc(),
       packingListNumber: packingList.packingListNumber,
       containerNumber: packingList.containerNumber,
-      processedProductRowId: packingList.canningList!.first.processedProduct!.rowId,
+      processedProductRowId:
+          packingList.canningList!.first.processedProduct!.rowId,
     );
 
     final packingEvent = [certificate];
@@ -789,7 +790,7 @@ class PublishService {
       portOfLoadingId: tunaShipping.portOfLoading,
       portOfDischargeId: tunaShipping.portOfDischarge,
       containerIds: tunaShipping.containerNumbers,
-      processedProductRowId: tunaShipping.processedProductRowId
+      processedProductRowId: tunaShipping.processedProductRowId,
     );
 
     final transporting = TunaShippingEvent.transporting(
@@ -800,7 +801,7 @@ class PublishService {
       portOfLoadingId: tunaShipping.portOfLoading,
       portOfDischargeId: tunaShipping.portOfDischarge,
       containerIds: tunaShipping.containerNumbers,
-      processedProductRowId: tunaShipping.processedProductRowId
+      processedProductRowId: tunaShipping.processedProductRowId,
     );
 
     final receiving = TunaShippingEvent.receiving(
@@ -811,7 +812,7 @@ class PublishService {
       portOfLoadingId: tunaShipping.portOfLoading,
       portOfDischargeId: tunaShipping.portOfDischarge,
       containerIds: tunaShipping.containerNumbers,
-      processedProductRowId: tunaShipping.processedProductRowId
+      processedProductRowId: tunaShipping.processedProductRowId,
     );
 
     final billOfLadingAttachment = Attachment(
@@ -826,7 +827,7 @@ class PublishService {
       transporterId: tunaShipping.transporterName,
       containerIds: tunaShipping.containerNumbers,
       attachments: [billOfLadingAttachment],
-      processedProductRowId: tunaShipping.processedProductRowId
+      processedProductRowId: tunaShipping.processedProductRowId,
     );
 
     final tunaShippingEvent = [
@@ -914,10 +915,12 @@ class PublishService {
       eventTime: auctionEventTime,
       quantityList: auction.quantityList,
       location: auction.location,
-      bizTransactionList: [BizTransactionList(
-        bizTransaction: auction.id,
-        type: "urn:tilkal:platform:btt:Auction"
-      )],
+      bizTransactionList: [
+        BizTransactionList(
+          bizTransaction: auction.id,
+          type: "urn:tilkal:platform:btt:Auction",
+        ),
+      ],
       extensions: const Extensions(
         comments: [
           "auction", //Trade
@@ -1030,7 +1033,9 @@ class PublishService {
     );
   }
 
-  Future<String> postSeaBreamDistributions(List<Distribution> distributions) async {
+  Future<String> postSeaBreamDistributions(
+    List<Distribution> distributions,
+  ) async {
     assert(
       _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
       "Stakeholder ID and unit are required",
@@ -1201,13 +1206,13 @@ class PublishService {
     );
     final receivingStep = ReceivingEvent(
       eventTime: retail.receptionDate.toUtc(),
-      quantityList: [QuantityList(
-      epcClass: retail.batchNumber,
-      quantity: retail.quantity
-    )],
+      quantityList: [
+        QuantityList(epcClass: retail.batchNumber, quantity: retail.quantity),
+      ],
       action: "OBSERVE",
       bizStep: "urn:epcglobal:cbv:bizstep:receiving",
-      bizLocation: "urn:tilkal:platform:id:sgln:loc:seaentia.${retail.idTradingPartner}",
+      bizLocation:
+          "urn:tilkal:platform:id:sgln:loc:seaentia.${retail.idTradingPartner}",
       extensions: const Extensions(comments: ["restaurant"]),
     );
     final bizTransaction = BizTransaction.fromBizType(
