@@ -992,6 +992,7 @@ class PublishService {
       eventTime: distribution.transactionDate?.toUtc(),
       quantityList: [quantityList],
       location: distribution.locationId,
+      extensions: const Extensions(comments: ["shipping"]),
     );
     return [receiving, shipping];
   }
