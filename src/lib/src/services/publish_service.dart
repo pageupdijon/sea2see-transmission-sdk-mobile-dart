@@ -5,7 +5,6 @@ import 'package:sea2see_transmission/src/enums/enums.dart';
 import 'package:sea2see_transmission/src/models/base/base.dart';
 import 'package:sea2see_transmission/src/models/base/biz_transactions/biz_transaction.dart';
 import 'package:sea2see_transmission/src/models/base/child_epcs.dart';
-import 'package:sea2see_transmission/src/models/base/child_quantity_list.dart';
 import 'package:sea2see_transmission/src/models/base/master_data.dart';
 import 'package:sea2see_transmission/src/models/models.dart';
 import 'package:sea2see_transmission/src/models/up/distribution/distribution.dart';
@@ -13,10 +12,6 @@ import 'package:sea2see_transmission/src/common/shared.dart';
 import 'package:sea2see_transmission/src/common/extensions.dart';
 import 'package:sea2see_transmission/src/models/up/packing/packing.dart';
 import 'package:sea2see_transmission/src/models/up/packing/packing_event.dart';
-import 'package:sea2see_transmission/src/models/up/sale/sale.dart';
-import 'package:sea2see_transmission/src/models/up/sale/sale_event.dart';
-import 'package:sea2see_transmission/src/models/up/tuna_shipping/tuna_shipping.dart';
-import 'package:sea2see_transmission/src/models/up/tuna_shipping/tuna_shipping_event.dart';
 
 class PublishService {
   static const _endpoint = "/evt";
@@ -143,17 +138,11 @@ class PublishService {
       _dio != null || _stakeHolderId != null || _stakeHolderUnit != null,
       "Stakeholder ID and unit are required",
     );
-    DateTime? epcCommissioningTime;
-    DateTime? ssccCommissioningTime;
     DateTime? packingTime;
     DateTime? shippingSsccTime;
     DateTime? receivingTime;
     DateTime? shippingEpcTime;
     if (packing.eventTime != null) {
-      epcCommissioningTime = packing.eventTime!.toUtc();
-      ssccCommissioningTime = packing.eventTime!.toUtc().add(
-        const Duration(seconds: 1),
-      );
       packingTime = packing.eventTime!.toUtc().add(const Duration(seconds: 2));
       shippingSsccTime = packing.eventTime!.toUtc().add(
         const Duration(seconds: 3),
@@ -165,17 +154,6 @@ class PublishService {
         const Duration(seconds: 5),
       );
     }
-
-    // final epcCommissioningStep = PackingEvent(
-    //   eventTime: epcCommissioningTime,
-    //   bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
-    //   epcList: packing.epcList,
-    // );
-    // final ssccCommissioningStep = PackingEvent(
-    //   eventTime: ssccCommissioningTime,
-    //   bizLocation: "urn:tilkal:platform:id:sgln:loc:${packing.location}",
-    //   epcList: [packing.sscc],
-    // );
     final packingStep = PackingEvent(
       eventTime: packingTime,
       eventType: "AggregationEvent",
@@ -199,8 +177,6 @@ class PublishService {
       packing.location,
     );
     final json = jsonEncode([
-      // epcCommissioningStep,
-      // ssccCommissioningStep,
       packingStep,
       shippingStepSscc,
       receivingStep,
@@ -1069,7 +1045,9 @@ class PublishService {
       eventTime: packaging.packagingDate.toUtc(),
       inputQuantityList:
           packaging.defaultBatchNumber.isNotEmpty
-              ? {"epcClass": packaging.defaultBatchNumber}
+              ? [
+                {"epcClass": packaging.defaultBatchNumber},
+              ]
               : null, // --> Num de lot SmartWater
       outputQuantityList: [quantityListOutputDto],
       extensions: Extensions(

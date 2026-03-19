@@ -6,7 +6,7 @@ class PackagingEvent extends Equatable {
   final String eventType;
   final DateTime? eventTime;
   final String? eventTimeZoneOffset;
-  final Map<String, String>? inputQuantityList;
+  final List<Map<String, String>>? inputQuantityList;
   final List<QuantityList>? outputQuantityList;
   final String bizStep;
   final String bizLocation;
@@ -26,46 +26,50 @@ class PackagingEvent extends Equatable {
 
   @override
   List<Object?> get props => [
-        kind,
-        eventType,
-        eventTime,
-        eventTimeZoneOffset,
-        inputQuantityList,
-        outputQuantityList,
-        bizStep,
-        bizLocation,
-        extensions,
-      ];
+    kind,
+    eventType,
+    eventTime,
+    eventTimeZoneOffset,
+    inputQuantityList,
+    outputQuantityList,
+    bizStep,
+    bizLocation,
+    extensions,
+  ];
 
   PackagingEvent.fromJson(Map<String, dynamic> json)
-      : eventTime = json['eventTime'] == null
-            ? null
-            : DateTime.parse(json['eventTime'] as String),
-        inputQuantityList = json['inputQuantityList'] == null
-            ? null
-            : Map<String, String>.from(json['inputQuantityList'] as Map),
-        outputQuantityList = (json['outputQuantityList'] as List<dynamic>?)
-            ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        extensions =
-            Extensions.fromJson(json['extensions'] as Map<String, dynamic>),
-        kind = json['kind'] as String? ?? 'Event',
-        eventType = json['eventType'] as String? ?? 'TransformationEvent',
-        eventTimeZoneOffset =
-            json['eventTimeZoneOffset'] as String? ?? "+02:00",
-        bizStep = json['bizStep'] as String? ??
-            "urn:epcglobal:cbv:bizstep:commissioning",
-        bizLocation = json['bizLocation'] as String;
+    : eventTime =
+          json['eventTime'] == null
+              ? null
+              : DateTime.parse(json['eventTime'] as String),
+      inputQuantityList =
+          (json['inputQuantityList'] as List<dynamic>?)
+              ?.map((e) => e as Map<String, String>)
+              .toList(),
+      outputQuantityList =
+          (json['outputQuantityList'] as List<dynamic>?)
+              ?.map((e) => QuantityList.fromJson(e as Map<String, dynamic>))
+              .toList(),
+      extensions = Extensions.fromJson(
+        json['extensions'] as Map<String, dynamic>,
+      ),
+      kind = json['kind'] as String? ?? 'Event',
+      eventType = json['eventType'] as String? ?? 'TransformationEvent',
+      eventTimeZoneOffset = json['eventTimeZoneOffset'] as String? ?? "+02:00",
+      bizStep =
+          json['bizStep'] as String? ??
+          "urn:epcglobal:cbv:bizstep:commissioning",
+      bizLocation = json['bizLocation'] as String;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'kind': kind,
-        'eventType': eventType,
-        'eventTime': eventTime?.toIso8601String(),
-        'eventTimeZoneOffset': eventTimeZoneOffset,
-        'inputQuantityList': inputQuantityList,
-        'outputQuantityList': outputQuantityList,
-        'bizStep': bizStep,
-        'bizLocation': bizLocation,
-        'extensions': extensions,
-      };
+    'kind': kind,
+    'eventType': eventType,
+    'eventTime': eventTime?.toIso8601String(),
+    'eventTimeZoneOffset': eventTimeZoneOffset,
+    'inputQuantityList': inputQuantityList,
+    'outputQuantityList': outputQuantityList,
+    'bizStep': bizStep,
+    'bizLocation': bizLocation,
+    'extensions': extensions,
+  };
 }
