@@ -890,7 +890,7 @@ class PublishService {
     final auctionEvent = ShippingEvent.fromStakeholderId(
       eventTime: auctionEventTime,
       quantityList: auction.quantityList,
-      location: auction.location,
+      location: "port.01",
       bizTransactionList: [
         BizTransactionList(
           bizTransaction: auction.id,
